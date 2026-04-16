@@ -1,0 +1,16 @@
+@import "abstracts/mixins";
+@import "abstracts/variables";
+
+@import "base/fonts";
+@import "base/reset";
+@import "base/globals";
+
+@import "layouts/header";
+@import "layouts/footer";
+
+@import "pages/about";
+@import "pages/cart";
+@import "pages/catalog";
+@import "pages/contact";
+@import "pages/home";
+@import "pages/product-details";
