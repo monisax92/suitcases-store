@@ -1,3 +1,13 @@
 body {
-  font-family: 'Montserrat', sans-serif;
+	font-family: 'Montserrat', sans-serif;
+	font-size: $font-md;
+	color: $font-dark;
+}
+
+h1 {
+	font-size: $font-title-md;
+}
+
+h2 {
+	font-size: $font-title-sm;
 }

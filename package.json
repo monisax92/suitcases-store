@@ -8,7 +8,8 @@
     "build": "echo \"Dummy build script required for Autocode Compile\"",
     "ts-compile": "npx tsc --watch",
     "sass-compile": "sass --watch src/scss/main.scss:dist/main.css",
-    "dev": "concurrently \"npm run ts-compile\" \"npm run sass-compile\""
+    "serve": "live-server --open=src/index.html",
+    "dev": "concurrently \"npm run ts-compile\" \"npm run sass-compile\" \"npm run serve\""
   },
   "repository": {
     "type": "git",
@@ -20,6 +21,7 @@
   "type": "commonjs",
   "devDependencies": {
     "concurrently": "^9.2.1",
+    "live-server": "^1.2.2",
     "sass": "^1.99.0",
     "typescript": "^6.0.2"
   }

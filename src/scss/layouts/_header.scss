@@ -7,15 +7,10 @@ header {
 
 .header-top {
 	padding: 1.5rem 0 1.25rem;
-	display: flex;
-	align-items: center;
-	justify-content: space-between;
+	@include flex(space-between);
 
 	.social-icons {
-		display: flex;
-		align-items: center;
-		justify-content: space-between;
-		gap: 1.25rem;
+		@include flex(space-between, 1.25rem);
 
 		img {
 			cursor: pointer;
@@ -25,16 +20,11 @@ header {
 	.logo-div {
 		color: $main_color;
 		width: 20rem;
-		display: flex;
-		justify-content: center;
-		align-items: center;
+		@include flex;
 	}
 
 	.user-icons {
-		display: flex;
-		align-items: center;
-		justify-content: space-between;
-		gap: 0.75rem;
+		@include flex(space-between, 0.75rem);
 
 		img {
 			cursor: pointer;
@@ -43,19 +33,16 @@ header {
 }
 
 header hr {
-	width: 85vw;
+	// width: 85vw;
 	opacity: 0.2;
 	border: 1px solid $bg_secondary_color;
 }
 
 nav {
-	display: flex;
-	justify-content: center;
+	@include flex;
 
 	ul {
-		display: flex;
-		justify-content: space-between;
-		gap: 0.5rem;
+		@include flex(space-between, 0.5rem);
 
 		li {
 			font-size: 1.1rem;
@@ -76,9 +63,7 @@ nav {
 	border-radius: 20%;
 	height: 2.2rem;
 	width: 2.2rem;
-	display: flex;
-	align-items: center;
-	justify-content: center;
+	@include flex;
 
 	img {
 		height: 2rem;
