@@ -1,0 +1,66 @@
+.travel-suitcases {
+	h2 {
+		text-align: center;
+		margin-bottom: 0.75rem;
+		text-transform: none;
+		font-size: $font-title-md;
+
+		& + p {
+			text-align: center;
+			margin-bottom: 3rem;
+			font-size: $font-md;
+		}
+	}
+
+	.cards-group {
+		@include flex(space-between, 2rem);
+		.card-bg {
+			position: relative;
+			background-repeat: no-repeat;
+			background-position: center;
+			background-size: cover;
+
+			&-1 {
+				background-image: url('../src/assets/travel-card1.png');
+			}
+
+			&-2 {
+				background-image: url('../src/assets/travel-card2.png');
+			}
+
+			&-3 {
+				background-image: url('../src/assets/travel-card3.png');
+			}
+
+			&-4 {
+				background-image: url('../src/assets/travel-card4.png');
+			}
+
+			&::before {
+				content: '';
+				position: absolute;
+				inset: 0;
+				background-color: $overlay-dark;
+				z-index: 1;
+			}
+
+			h3 {
+				text-transform: none;
+			}
+
+			.card {
+				min-height: 37.5rem;
+				padding: 3rem 2rem;
+				color: $font-light;
+				@include flex($direction: column, $justify: flex-end, $gap: 1rem);
+				position: relative;
+				z-index: 2;
+
+				h3,
+				p {
+					font-size: $font-lg;
+				}
+			}
+		}
+	}
+}

@@ -12,7 +12,7 @@
 }
 
 .benefits-banner {
-	h1 {
+	h2 {
 		font-size: $font-title-xs;
 		font-weight: 700;
 	}
@@ -21,7 +21,7 @@
 footer {
 	@include flex($direction: column);
 
-	h2 {
+	h3 {
 		font-size: $font-title-xs;
 		font-weight: 700;
 	}
