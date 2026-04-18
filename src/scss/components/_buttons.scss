@@ -1,0 +1,17 @@
+.btn {
+	cursor: pointer;
+	background-color: $main_color;
+	color: $font-light;
+	font-weight: 700;
+	font-size: $font-md;
+	font-family: 'Montserrat', sans-serif;
+	text-transform: capitalize;
+	padding: 1rem 1.5rem;
+	outline: none;
+	border: none;
+	transition: filter 0.3s;
+
+	&:hover {
+		filter: brightness(1.2);
+	}
+}

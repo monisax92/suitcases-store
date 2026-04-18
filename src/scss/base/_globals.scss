@@ -3,8 +3,12 @@
 }
 
 .container {
-	width: 75vw;
+	width: 80vw;
 	margin: 0 auto;
+}
+
+section {
+	margin: 7rem 0;
 }
 
 h1,
@@ -15,4 +19,15 @@ h3 {
 
 p {
 	line-height: 1.5;
+}
+
+body {
+	opacity: 0;
+	animation: fadeIn 0.5s ease forwards;
+}
+
+@keyframes fadeIn {
+	to {
+		opacity: 1;
+	}
 }
