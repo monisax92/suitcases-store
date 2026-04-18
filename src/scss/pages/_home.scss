@@ -1,4 +1,4 @@
-.travel-suitcases {
+section {
 	h2 {
 		text-align: center;
 		margin-bottom: 0.75rem;
@@ -11,14 +11,20 @@
 			font-size: $font-md;
 		}
 	}
+}
 
+.travel-suitcases {
 	.cards-group {
 		@include flex(space-between, 2rem);
+		flex-wrap: wrap;
+
 		.card-bg {
 			position: relative;
 			background-repeat: no-repeat;
 			background-position: center;
 			background-size: cover;
+			max-width: 20rem;
+			flex: 1 1 calc(25% - 2rem);
 
 			&-1 {
 				background-image: url('../src/assets/travel-card1.png');
@@ -50,6 +56,7 @@
 
 			.card {
 				min-height: 37.5rem;
+				min-width: 11.5rem;
 				padding: 3rem 2rem;
 				color: $font-light;
 				@include flex($direction: column, $justify: flex-end, $gap: 1rem);
@@ -62,5 +69,13 @@
 				}
 			}
 		}
+	}
+}
+
+.selected-products,
+.new-products {
+	.cards-group {
+		@include flex(space-between, 3rem);
+		flex-wrap: wrap;
 	}
 }
