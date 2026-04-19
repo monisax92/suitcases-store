@@ -11,6 +11,10 @@ section {
 	margin: 7rem 0;
 }
 
+section:first-of-type {
+	margin: 0;
+}
+
 h1,
 h2 {
 	text-transform: capitalize;

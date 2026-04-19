@@ -1,5 +1,5 @@
 header {
-	position: sticky;
+	// position: sticky;
 	top: 0;
 	z-index: 100;
 	background-color: $bg_main_color;
@@ -39,6 +39,7 @@ header hr {
 
 nav {
 	@include flex;
+	padding: 1rem;
 
 	ul {
 		@include flex(space-between, 0.5rem);
