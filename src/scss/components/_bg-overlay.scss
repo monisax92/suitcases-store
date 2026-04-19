@@ -1,0 +1,20 @@
+.bg-overlay {
+	position: relative;
+	background-repeat: no-repeat;
+	background-position: center;
+	background-size: cover;
+	color: $font-light;
+
+	&::before {
+		content: '';
+		position: absolute;
+		inset: 0;
+		background-color: $overlay-dark;
+		z-index: 1;
+	}
+
+	> * {
+		position: relative;
+		z-index: 2;
+	}
+}

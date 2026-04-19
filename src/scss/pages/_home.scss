@@ -12,114 +12,97 @@ section {
 		}
 	}
 }
-
-.hero-bg {
-	background-color: $bg_secondary_color;
-	min-height: 860px;
-	position: relative;
-	overflow: hidden;
-	@include flex($align: center);
-}
-
-.hero-main {
-	position: relative;
-	z-index: 1;
-
-	h1 {
-		font-size: $font-title-lg;
-		line-height: 1.5;
-		text-transform: none;
+.hero-homepage {
+	.hero-bg {
+		background-color: $bg_secondary_color;
+		min-height: 860px;
+		position: relative;
+		overflow: hidden;
+		@include flex($align: center);
 	}
 
-	p {
-		font-size: $font-lg;
-		line-height: 1.5;
-	}
-
-	&-text {
-		width: 50%;
-		padding-right: 1rem;
+	.hero-main {
 		position: relative;
 		z-index: 1;
-		@include flex($direction: column, $gap: 2rem, $align: flex-start);
-	}
 
-	&-img-container {
-		position: absolute;
-		right: 0;
-		top: 50%;
-		transform: translateY(-50%);
-
-		img {
-			height: 625px;
-			width: auto;
-			display: block;
+		h1 {
+			font-size: $font-title-lg;
+			line-height: 1.5;
+			text-transform: none;
 		}
-	}
-}
 
-.hero-card {
-	@include flex(space-between, $gap: 2rem, $align: stretch);
-	box-shadow: $box-shadow;
-	margin-top: -6rem;
-	position: relative;
-	background-color: $bg_main_color;
-	z-index: 3;
-
-	&-left {
-		flex-basis: 50%;
-		@include flex($direction: column, $align: flex-start, $gap: 1.5rem);
-		padding: 4rem 3.5rem;
-		h2,
 		p {
-			text-align: left;
-			margin: 0;
+			font-size: $font-lg;
+			line-height: 1.5;
 		}
 
-		.person-info {
-			@include flex($gap: 2rem);
+		&-text {
+			width: 50%;
+			padding-right: 1rem;
+			position: relative;
+			z-index: 1;
+			@include flex($direction: column, $gap: 2rem, $align: flex-start);
+		}
 
-			.person-info-details {
-				.name {
-					font-weight: 700;
-					font-size: $font-lg;
-				}
+		&-img-container {
+			position: absolute;
+			right: 0;
+			top: 50%;
+			transform: translateY(-50%);
+
+			img {
+				height: 625px;
+				width: auto;
+				display: block;
 			}
 		}
 	}
 
-	&-right {
-		flex-basis: 50%;
-		color: $font-light;
-		@include flex($align: stretch, $justify: stretch);
+	.hero-card {
+		@include flex(space-between, $gap: 2rem, $align: stretch);
+		box-shadow: $box-shadow;
+		margin-top: -6rem;
+		position: relative;
+		background-color: $bg_main_color;
+		z-index: 3;
 
-		&-bg {
-			position: relative;
-			background-image: url(../src/assets/hero-card-img.png);
-			background-repeat: no-repeat;
-			background-position: center;
-			background-size: cover;
-			@include flex($direction: column, $gap: 2rem, $align: flex-start);
-			padding: 4.5rem;
-
+		&-left {
+			flex-basis: 50%;
+			@include flex($direction: column, $align: flex-start, $gap: 1.5rem);
+			padding: 4rem 3.5rem;
 			h2,
 			p {
 				text-align: left;
 				margin: 0;
 			}
 
-			&::before {
-				content: '';
-				position: absolute;
-				inset: 0;
-				z-index: 1;
-				background-color: $overlay-dark;
-				height: 100%;
-			}
+			.person-info {
+				@include flex($gap: 2rem);
 
-			& > * {
-				position: relative;
-				z-index: 2;
+				.person-info-details {
+					.name {
+						font-weight: 700;
+						font-size: $font-lg;
+					}
+				}
+			}
+		}
+
+		&-right {
+			flex-basis: 50%;
+			color: $font-light;
+			@include flex($align: stretch, $justify: stretch);
+
+			&-bg {
+				background-image: url(../src/assets/hero-card-img.png);
+				@include flex($direction: column, $gap: 2rem, $align: flex-start);
+				padding: 4.5rem;
+
+				h2,
+				p {
+					text-align: left;
+					margin: 0;
+				}
 			}
 		}
 	}
@@ -131,10 +114,6 @@ section {
 		flex-wrap: wrap;
 
 		.card-bg {
-			position: relative;
-			background-repeat: no-repeat;
-			background-position: center;
-			background-size: cover;
 			max-width: 20rem;
 			flex: 1 1 calc(25% - 2rem);
 
@@ -154,14 +133,6 @@ section {
 				background-image: url('../src/assets/travel-card4.png');
 			}
 
-			&::before {
-				content: '';
-				position: absolute;
-				inset: 0;
-				background-color: $overlay-dark;
-				z-index: 1;
-			}
-
 			h3 {
 				text-transform: none;
 			}
@@ -172,8 +143,6 @@ section {
 				padding: 3rem 2rem;
 				color: $font-light;
 				@include flex($direction: column, $justify: flex-end, $gap: 1rem);
-				position: relative;
-				z-index: 2;
 
 				h3,
 				p {
@@ -194,9 +163,6 @@ section {
 		box-shadow: $box-shadow;
 		padding: 3rem 2rem;
 		text-align: center;
-
-		.opinion {
-		}
 
 		.customer-info {
 			color: $main_color;

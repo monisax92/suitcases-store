@@ -1,0 +1,20 @@
+.hero-contact {
+	.hero-bg {
+		background-image: url(../src/assets/contact-hero-img.jpg);
+		height: 34.625rem;
+		@include flex;
+
+		div {
+			text-align: center;
+
+			h1 {
+				margin-bottom: 1rem;
+				font-weight: 700;
+				font-size: $font-title-lg;
+			}
+			p {
+				font-size: $font-lg;
+			}
+		}
+	}
+}
