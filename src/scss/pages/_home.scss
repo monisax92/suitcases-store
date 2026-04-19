@@ -72,6 +72,27 @@ section {
 	}
 }
 
+.testimonials {
+	.cards-group {
+		@include flex(space-between, 1.5rem);
+	}
+
+	.testimonial-card {
+		@include flex($direction: column, $gap: 1.5rem);
+		box-shadow: $box-shadow;
+		padding: 3rem 2rem;
+		text-align: center;
+
+		.opinion {
+		}
+
+		.customer-info {
+			color: $main_color;
+			font-weight: 700;
+		}
+	}
+}
+
 .selected-products,
 .new-products {
 	.cards-group {
