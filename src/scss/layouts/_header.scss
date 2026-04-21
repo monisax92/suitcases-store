@@ -17,8 +17,9 @@ header {
 		}
 	}
 
-	.logo-div {
+	.logo {
 		color: $main_color;
+		font-weight: 700;
 		width: 20rem;
 		@include flex;
 	}
@@ -46,13 +47,20 @@ nav {
 
 		li {
 			font-size: 1.1rem;
+			color: $font-dark;
 			font-weight: 700;
 			text-transform: capitalize;
+			transition: all 0.1s;
 
 			a {
 				display: block;
 				padding: 0.5rem 0.75rem;
 				cursor: pointer;
+			}
+
+			&:hover {
+				background-color: $main_color;
+				color: $font-light;
 			}
 		}
 	}
