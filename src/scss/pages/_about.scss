@@ -18,3 +18,38 @@
 		}
 	}
 }
+
+section.our-team {
+	.heading {
+		text-align: center;
+		margin-bottom: 3rem;
+
+		h2 {
+			border-bottom: 2px solid $main_color;
+			padding-bottom: 1rem;
+			display: inline-block;
+		}
+	}
+
+	.cards {
+		@include flex($justify: space-between, $gap: 3rem, $align: flex-start);
+
+		.card {
+			img {
+				max-width: 100%;
+				margin-bottom: 1rem;
+			}
+
+			p {
+				text-align: center;
+			}
+
+			&-name {
+				text-transform: uppercase;
+				font-weight: 700;
+				margin-bottom: 1rem;
+				font-size: $font-lg;
+			}
+		}
+	}
+}
