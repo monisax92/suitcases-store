@@ -18,3 +18,38 @@
 		}
 	}
 }
+
+section.feedback {
+	div.container {
+		@include flex($justify: space-between, $align: stretch, $gap: 2rem);
+
+		.img-div {
+			flex: 1;
+			width: 100%;
+			background-image: url('../../src/assets/feedback-img.jpg');
+			background-size: cover;
+			background-position: center;
+			background-repeat: no-repeat;
+			box-shadow: $box-shadow;
+		}
+
+		.feedback-div {
+			flex: 1;
+
+			h2,
+			p {
+				text-align: left;
+			}
+
+			h2 {
+				font-size: $font-title-sm-1;
+				font-weight: 700;
+				margin-bottom: 2rem;
+			}
+
+			p {
+				margin-bottom: 4rem;
+			}
+		}
+	}
+}
