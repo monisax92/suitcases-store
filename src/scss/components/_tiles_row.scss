@@ -1,0 +1,20 @@
+.tiles-row {
+	@include flex(space-between, 3rem);
+
+	.tile {
+		@include flex($direction: column, $gap: 1rem);
+		text-align: center;
+
+		h2 {
+			font-size: $font-lg;
+			font-weight: 700;
+		}
+
+		.icon-bg {
+			@include flex;
+			height: 62px;
+			width: 62px;
+			background-color: $main_color;
+		}
+	}
+}
