@@ -53,3 +53,26 @@ section.our-team {
 		}
 	}
 }
+
+section.new-arrivals {
+	div.container {
+		@include flex($justify: space-between, $align: flex-start, $gap: 3rem);
+
+		.content {
+			flex: 1;
+			h2,
+			p {
+				text-align: start;
+				margin-bottom: 2rem;
+			}
+		}
+
+		.img-div {
+			flex: 1;
+
+			img {
+				max-width: 100%;
+			}
+		}
+	}
+}
