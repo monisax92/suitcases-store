@@ -14,6 +14,35 @@ form {
 			width: 100%;
 			border: 2px solid $main_color;
 		}
+
+		textarea {
+			min-height: 3rem;
+			min-width: 10rem;
+		}
+	}
+
+	.checkbox {
+		@include flex($gap: 8px);
+
+		input {
+			position: absolute;
+			opacity: 0;
+			width: 0;
+			height: 0;
+		}
+
+		span.checkbox-box {
+			width: 16px;
+			height: 16px;
+			border: 2px solid $font-middle-light;
+			opacity: 50%;
+			display: inline-block;
+			position: relative;
+		}
+
+		span {
+			color: $font-middle-light;
+		}
 	}
 }
 
@@ -53,30 +82,6 @@ form {
 		@include flex(space-between);
 		font-size: $font-sm;
 
-		.remember-me-checkbox {
-			@include flex($gap: 8px);
-
-			#remember-me {
-				position: absolute;
-				opacity: 0;
-				width: 0;
-				height: 0;
-			}
-
-			span.checkbox-box {
-				width: 16px;
-				height: 16px;
-				border: 2px solid $font-middle-light;
-				opacity: 50%;
-				display: inline-block;
-				position: relative;
-			}
-
-			span {
-				color: $font-middle-light;
-			}
-		}
-
 		a {
 			color: $main_color;
 			font-weight: 700;
@@ -87,5 +92,52 @@ form {
 .contact-form {
 	label {
 		font-weight: 700;
+	}
+}
+
+.review-form {
+	.user-data {
+		@include flex(space-between, 2rem);
+
+		& > * {
+			width: 100%;
+		}
+	}
+
+	.form-group {
+		position: relative;
+
+		label {
+			position: absolute;
+			left: 1rem;
+			color: $font-middle-light;
+			pointer-events: none;
+			transition: 0.2s ease;
+		}
+
+		textarea + label {
+			top: 1rem;
+		}
+	}
+
+	.checkbox {
+		font-size: $font-sm;
+	}
+
+	.form-message {
+		display: none;
+		margin-top: 1rem;
+
+		&--success {
+			color: green;
+		}
+
+		&--error {
+			color: red;
+		}
+
+		&.is-visible {
+			display: block;
+		}
 	}
 }

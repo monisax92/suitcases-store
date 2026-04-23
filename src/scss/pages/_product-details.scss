@@ -1,0 +1,124 @@
+section.product-tabs {
+	.tabs {
+		@include flex($gap: 6rem);
+		margin-bottom: 2rem;
+
+		li {
+			font-weight: 700;
+			text-transform: uppercase;
+			padding-bottom: 0.5rem;
+			cursor: pointer;
+
+			&.active {
+				border-bottom: 2px solid $main-color;
+			}
+		}
+	}
+
+	.tab-content {
+		.tab-panel {
+			display: none;
+
+			&.active {
+				display: block;
+			}
+
+			&#details {
+				p {
+					margin-bottom: 1rem;
+				}
+			}
+
+			&#reviews {
+				.reviews-tab-content {
+					@include flex(
+						$justify: space-between,
+						$align: flex-start,
+						$gap: 5rem
+					);
+
+					& > * {
+						flex: 1;
+					}
+				}
+
+				h2 {
+					font-size: $font-lg;
+					font-weight: 700;
+					text-align: left;
+				}
+
+				p {
+					text-align: left;
+				}
+
+				.reviews-div {
+					h2 {
+						margin-bottom: 4rem;
+					}
+
+					.single-review {
+						@include flex($align: flex-start, $gap: 1rem);
+
+						.review {
+							@include flex($direction: column, $align: flex-start, $gap: 1rem);
+
+							& > * {
+								width: 100%;
+							}
+
+							.headline {
+								@include flex($justify: space-between);
+
+								.review-author {
+									font-weight: 700;
+								}
+
+								.review-date {
+									color: $font-middle-light;
+									font-size: $font-sm;
+								}
+							}
+						}
+					}
+				}
+
+				.add-review {
+					p {
+						font-size: $font-sm;
+						margin-bottom: 2rem;
+					}
+
+					h3 {
+						font-size: $font-md;
+					}
+
+					.stars-rating {
+						@include flex(flex-start, 1rem);
+						margin-bottom: 2rem;
+					}
+				}
+			}
+		}
+	}
+}
+
+section.may_like {
+	.heading {
+		text-align: center;
+		margin-bottom: 3rem;
+
+		h2 {
+			border-bottom: 2px solid $main_color;
+			padding-bottom: 1rem;
+			display: inline-block;
+			font-size: $font-title-sm;
+			font-weight: 700;
+		}
+	}
+
+	.cards-group {
+		@include flex(space-between, 3rem);
+		flex-wrap: wrap;
+	}
+}

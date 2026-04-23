@@ -53,7 +53,172 @@
     </nav>
   </header>
   <main>
+    <section class="product-tabs">
+      <div class="container">
+        <ul class="tabs">
+          <li class="active" data-tab="details">DETAILS</li>
+          <li class="" data-tab="reviews">REVIEWS</li>
+          <li data-tab="shipping">SHIPPING POLICY</li>
+        </ul>
 
+        <div class="tab-content">
+          <div class="tab-panel active" id="details">
+            <p>Vestibulum commodo sapien non elit porttitor, vitae volutpat nibh mollis. Nulla porta risus id neque
+              tempor,
+              in efficitur justo imperdiet. Etiam a ex at
+              ante tincidunt imperdiet. Nunc congue ex vel nisl viverra, sit amet aliquet lectus ullamcorper. Praesent
+              luctus lacus non lorem elementum, eu tristique sapien suscipit. Sed bibendum, ipsum nec viverra malesuada,
+              erat nisi sodales purus, eget hendrerit dui ligula eu enim. Ut non est nisi. Pellentesque tristique
+              pretium
+              dolor eu commodo. Proin iaculis nibh vitae lectus mollis bibendum. Quisque varius eget urna sit amet
+              luctus.
+              Suspendisse potenti.
+              Curabitur ac placerat est, sit amet sodales risus. Pellentesque viverra dui auctor, ullamcorper turpis
+              pharetra, facilisis quam.
+            </p>
+            <p>Proin iaculis nibh vitae lectus mollis bibendum. Quisque varius eget urna sit amet luctus. Suspendisse
+              potenti. Curabitur ac placerat est, sit amet sodales
+              risus. Pellentesque viverra dui auctor, ullamcorper turpis pharetra, facilisis quam. Proin iaculis nibh
+              vitae
+              lectus
+              mollis bibendum.</p>
+            <p>Quisque varius eget urna sit amet luctus. Suspendisse potenti. Curabitur ac placerat est, sit amet
+              sodales
+              risus. Pellentesque viverra dui auctor,
+              ullamcorper turpis pharetra, facilisis quam.</p>
+          </div>
+
+          <div class="tab-panel" id="reviews">
+            <div class="reviews-tab-content">
+              <div class="reviews-div">
+                <h2><span>1</span> review<span>s</span> for <span>Global Explorer Max Comfort Suitcase Pro</span></h2>
+                <div class="reviews-container">
+                  <div class="single-review">
+                    <img src="../assets/customers/review-img.png" alt="">
+                    <div class="review">
+                      <div class="headline">
+                        <p>
+                          <span class="review-author">Ella Harper</span>
+                          <span class="review-date">/ June 11, 2025</span>
+                        </p>
+                        <div class="stars">
+                          <img src="../assets/stars.svg" alt="">
+                        </div>
+                      </div>
+                      <p class="review-content">
+                        Proin iaculis nibh vitae lectus mollis bibendum. Quisque
+                        varius eget urna sit amet luctus. Suspendisse potenti
+                        curabitur ac placerat est, sit amet sodales risus.
+                      </p>
+                    </div>
+                  </div>
+                </div>
+              </div>
+
+              <div class="add-review">
+                <h2>Add Review</h2>
+                <p>Your email address won’t be shared with anybody. Required fields have the symbol *</p>
+                <div class="stars-rating">
+                  <h3>RATE PRODUCT</h3>
+                  <div>
+                    <img src="../assets/icons/star-icon.svg" alt="1 star">
+                    <img src="../assets/icons/star-icon.svg" alt="2 stars">
+                    <img src="../assets/icons/star-icon.svg" alt="3 stars">
+                    <img src="../assets/icons/star-icon.svg" alt="4 stars">
+                    <img src="../assets/icons/star-icon.svg" alt="5 stars">
+                  </div>
+                </div>
+                <form class="review-form">
+                  <div class="form-group">
+                    <textarea name="review" id="review" rows="10"></textarea>
+                    <label for="review">Your Review<span>*</span></label>
+                  </div>
+                  <div class="user-data">
+                    <div class="form-group">
+                      <input id="name" name="name" type="text" />
+                      <label for="name">Your Name<span>*</span></label>
+                    </div>
+                    <div class="form-group">
+                      <input id="email" name="email" type="email" />
+                      <label for="email">Your Email<span>*</span></label>
+                    </div>
+                  </div>
+                  <label class="checkbox">
+                    <input id="save-review-data" type="checkbox" />
+                    <span class="checkbox-box"></span>
+                    <span>Save my name, email, and website in this browser for when I leave another comment</span>
+                  </label>
+                  <div class="btn-div">
+                    <button type="submit" class="btn">SUBMIT</button>
+                  </div>
+
+                  <div class="form-message form-message--success">
+                    Review submitted successfully!
+                  </div>
+
+                  <div class="form-message form-message--error">
+                    Something went wrong. Please try again.
+                  </div>
+                </form>
+              </div>
+            </div>
+          </div>
+
+          <div class="tab-panel" id="shipping"></div>
+        </div>
+      </div>
+    </section>
+    <section class="may_like">
+      <div class="container">
+        <div class="heading">
+          <h2>You May Also Like</h2>
+        </div>
+        <div class="cards-group">
+          <div class="product-card">
+            <div class="img-container">
+              <img src="../assets/products-photos/suitcase-hand-grey.png" alt="Product photo">
+            </div>
+            <div class="product-info">
+              <p class="product-info-description">Vel vestibulum elit tuvel euqen.</p>
+              <p class="product-info-price">$150</p>
+              <a href="./product-details.html" class="btn">Add To Cart</a>
+            </div>
+          </div>
+          <div class="product-card">
+            <div class="img-container">
+              <img src="../assets/products-photos/suitcase-small-yellow.png" alt="Product photo">
+              <div class="product-tag">SALE</div>
+            </div>
+            <div class="product-info">
+              <p class="product-info-description">Vel vestibulum elit tuvel euqen.</p>
+              <p class="product-info-price">$450</p>
+              <button class="btn">Add To Cart</button>
+            </div>
+          </div>
+          <div class="product-card">
+            <div class="img-container">
+              <img src="../assets/products-photos/suitcase-blue-new.png" alt="Product photo">
+            </div>
+            <div class="product-info">
+              <p class="product-info-description">Vel vestibulum elit tuvel euqen.</p>
+              <p class="product-info-price">$250</p>
+              <button class="btn">Add To Cart</button>
+            </div>
+          </div>
+          <div class="product-card">
+            <div class="img-container">
+              <img src="../assets/products-photos/suitcase-dark-blue.png" alt="Product photo">
+              <div class="product-tag">SALE</div>
+            </div>
+            <div class="product-info">
+              <p class="product-info-description">Vel vestibulum elit tuvel euqen.</p>
+              <p class="product-info-price">$200</p>
+              <button class="btn">Add To Cart</button>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
   </main>
   <footer>
     <div class="benefits-banner-bg">
@@ -148,6 +313,7 @@
     </div>
     <div class="copyright">© Copyright 2025</div>
   </footer>
+  <script type="module" src="../../dist/js/product.js"></script>
 </body>
 
 </html>
