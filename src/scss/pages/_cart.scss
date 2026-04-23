@@ -1,0 +1,40 @@
+.hero-cart {
+	.hero-bg {
+		background-image: url(../src/assets/cart-hero-img.png);
+		min-height: 230px;
+		@include flex;
+
+		h1 {
+			font-weight: 700;
+		}
+	}
+}
+
+section.cart {
+	.cart-controls {
+		margin-top: 4rem;
+		@include flex($justify: space-between, $align: flex-start, $gap: 3rem);
+
+		.btns-group {
+			@include flex(flex-start, 1rem);
+		}
+
+		.checkout {
+			padding: 3rem 2rem;
+			background-color: $dark-bg;
+			color: $font-light;
+
+			table {
+				margin-bottom: 2rem;
+
+				tfoot {
+					font-size: $font-lg;
+				}
+			}
+
+			button {
+				width: 50%;
+			}
+		}
+	}
+}

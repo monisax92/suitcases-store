@@ -1,0 +1,74 @@
+table {
+	width: 100%;
+	border-collapse: collapse;
+
+	thead {
+		background-color: $dark-bg;
+		color: $font-light;
+	}
+
+	th,
+	td {
+		font-weight: 700;
+		padding: 1rem 2rem;
+	}
+
+	td {
+		border-bottom: 2px solid $main-color;
+	}
+}
+
+.cart-table {
+	th,
+	td {
+		text-align: center;
+	}
+
+	.product-img {
+		text-align: left;
+		img {
+			height: 7.5rem;
+		}
+	}
+
+	.quantity {
+		display: inline-flex;
+		align-items: center;
+		gap: 0.5rem;
+
+		&-btn {
+			font-size: $font-lg;
+			font-weight: 700;
+			background: none;
+			border: none;
+			cursor: pointer;
+		}
+
+		&-value {
+			min-width: 1.5rem;
+			text-align: center;
+			font-size: $font-lg;
+		}
+	}
+}
+
+.checkout-table {
+	min-width: 30rem;
+
+	td {
+		padding-left: 0;
+		padding-right: 0;
+	}
+
+	td:first-child {
+		text-align: left;
+	}
+
+	td:last-child {
+		text-align: right;
+	}
+
+	tfoot td {
+		border: none;
+	}
+}

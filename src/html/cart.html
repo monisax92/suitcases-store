@@ -34,8 +34,12 @@
         <p class="logo-text">BEST SHOP</p>
       </a>
       <div class="user-icons">
-        <img src="../assets/icons/user.svg" alt="User account">
-        <img src="../assets/icons/shopping-cart.svg" alt="Shopping cart">
+        <a href="#">
+          <img src="../assets/icons/user.svg" alt="User account">
+        </a>
+        <a href="./cart.html">
+          <img src="../assets/icons/shopping-cart.svg" alt="Shopping cart">
+        </a>
       </div>
     </div>
     <hr class="container" />
@@ -49,7 +53,92 @@
     </nav>
   </header>
   <main>
-
+    <section class="hero-cart">
+      <div class="hero-bg bg-overlay">
+        <div>
+          <h1>My Cart</h1>
+        </div>
+      </div>
+    </section>
+    <section class="cart">
+      <div class="container">
+        <table class="cart-table">
+          <thead>
+            <tr>
+              <th>IMAGE</th>
+              <th>PRODUCT NAME</th>
+              <th>PRICE</th>
+              <th>QUANTITY</th>
+              <th>TOTAL</th>
+              <th>DELETE</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td class="product-img"><img src="../assets/products-photos/suitcase-dark-blue.png" alt="product photo">
+              </td>
+              <td>Nomad Haven</td>
+              <td>$250</td>
+              <td>
+                <div class="quantity">
+                  <button type="button" class="quantity-btn">−</button>
+                  <span class="quantity-value">1</span>
+                  <button type="button" class="quantity-btn">+</button>
+                </div>
+              </td>
+              <td>$250</td>
+              <td><img src="../assets/icons/delete-icon.svg" alt="delete"></td>
+            </tr>
+            <tr>
+              <td class="product-img"><img src="../assets/products-photos/suitcase-dark-blue.png" alt="product photo">
+              </td>
+              <td>Nomad Haven</td>
+              <td>$250</td>
+              <td>
+                <div class="quantity">
+                  <button type="button" class="quantity-btn">−</button>
+                  <span class="quantity-value">1</span>
+                  <button type="button" class="quantity-btn">+</button>
+                </div>
+              </td>
+              <td>$250</td>
+              <td><img src="../assets/icons/delete-icon.svg" alt="delete"></td>
+            </tr>
+          </tbody>
+        </table>
+        <div class="cart-controls">
+          <div class="btns-group">
+            <button class="btn">CONTINUE SHOPPING</button>
+            <button class="btn">CLEAR SHOPPING CART</button>
+          </div>
+          <div class="checkout">
+            <table class="checkout-table">
+              <tbody>
+                <tr>
+                  <td>Sub Total</td>
+                  <td>$3000</td>
+                </tr>
+                <tr>
+                  <td>Discount</td>
+                  <td>$300</td>
+                </tr>
+                <tr>
+                  <td>Shipping</td>
+                  <td>$30</td>
+                </tr>
+              </tbody>
+              <tfoot>
+                <tr>
+                  <td>Total</td>
+                  <td>$2730</td>
+                </tr>
+              </tfoot>
+            </table>
+            <button class="btn">CHECKOUT</button>
+          </div>
+        </div>
+      </div>
+    </section>
   </main>
   <footer>
     <div class="benefits-banner-bg">
