@@ -38,3 +38,7 @@
 		}
 	}
 }
+
+.catalog-products .cards-group .product-card {
+	flex: 0 0 calc(33% - 1rem);
+}

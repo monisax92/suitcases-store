@@ -1,0 +1,107 @@
+section.catalog-top {
+	@include flex($justify: space-between);
+	margin-top: 3rem;
+
+	.results {
+		color: $font-middle-dark;
+	}
+
+	.controls {
+		@include flex($align: center, $gap: 2.5rem);
+
+		.filter-toggle {
+			width: 2rem;
+			height: 2rem;
+			background-color: transparent;
+			border: none;
+			cursor: pointer;
+
+			svg {
+				fill: $font-middle-light;
+			}
+		}
+
+		.sort-select {
+			width: 12.5rem;
+			padding: 0.75rem 1rem;
+			background-color: $bg_main_color;
+			border: 2px solid $select-color;
+			color: $font-middle-light;
+
+			option {
+				color: $font-middle-light;
+			}
+		}
+
+		.search-field {
+			position: relative;
+			display: block;
+			width: 19rem;
+
+			&__input {
+				width: 100%;
+				padding: 0.75rem 1rem;
+				padding-right: 2.5rem;
+				border: 2px solid $select-color;
+				color: $font-middle-dark;
+			}
+
+			&__icon {
+				position: absolute;
+				right: 0.75rem;
+				top: 50%;
+				transform: translateY(-50%);
+				background: none;
+				border: none;
+				cursor: pointer;
+			}
+		}
+	}
+}
+
+.catalog-main {
+	@include flex($gap: 1rem, $align: flex-start);
+	margin: 3rem 0 5rem;
+
+	.catalog-products {
+		flex: 3;
+
+		.cards-group {
+			@include flex($gap: 1rem);
+			row-gap: 4rem;
+			justify-content: flex-start;
+			flex-wrap: wrap;
+		}
+
+		.pagination {
+			@include flex(space-between);
+			// margin-top: 2rem;
+
+			button.active {
+				background: $main-color;
+			}
+
+			.pages {
+				margin: 0 auto;
+			}
+		}
+	}
+
+	.top-best-sets {
+		flex: 1;
+
+		h2 {
+			font-size: $font-title-xs;
+			font-weight: 700;
+		}
+
+		.best-set-card {
+			@include flex($justify: space-between, $align: stretch, $gap: 1rem);
+			margin: 1rem 0;
+
+			p {
+				font-size: $font-sm;
+			}
+		}
+	}
+}
