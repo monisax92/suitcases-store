@@ -53,6 +53,94 @@
     </nav>
   </header>
   <main>
+    <article class="product-details">
+      <div class="container">
+        <div class="product-photos">
+          <div class="product-photos-main">
+            <img src="../assets/products-photos/suitcase-small-yellow.png" alt="product photo">
+          </div>
+          <div class="product-photos-miniatures">
+            <div><img src="../assets/products-photos/mini-1.png" alt="product photo"></div>
+            <div><img src="../assets/products-photos/mini-2.png" alt="product photo"></div>
+            <div><img src="../assets/products-photos/mini-3.png" alt="product photo"></div>
+            <div><img src="../assets/products-photos/mini-4.png" alt="product photo"></div>
+          </div>
+        </div>
+        <div class="product-info">
+          <h2>Global Explorer Max Comfort
+            Suitcase Pro</h2>
+          <div class="product-stars-rating">
+            <div class="stars">
+              <img src="../assets/stars.svg" alt="">
+            </div>
+            <p>(<span class="reviews-num">1</span> Client<span class="reviews-plural">s</span> Review)</p>
+          </div>
+          <p class="product-price">$<span>250</span></p>
+          <p>The new Global Explorer Max Comfort Suitcase Pro is a bold reimagining of
+            travel essentials, designed to elevate every journey. Made with at least 30%
+            recycled materials, its lightweight yet impact-resistant shell combines eco-
+            conscious innovation with rugged durability.</p>
+          <p>The ergonomic handle and GlideMotion spinner wheels ensure effortless
+            mobility while making a statement in sleek design. Inside, the modular
+            compartments and adjustable straps keep your belongings secure and
+            neatly organized, no matter the destination.</p>
+          <form class="add-product-form">
+            <div class="form-group">
+              <label for="size">Size</label>
+              <select name="size" id="size">
+                <option value=" " disabled selected>Choose option</option>
+                <option value="S">S</option>
+                <option value="M">M</option>
+                <option value="L">L</option>
+                <option value="XL">XL</option>
+                <option value="S-L">S-L</option>
+                <option value="S, M, XL">S, M, XL</option>
+              </select>
+
+              <label for="color">Color</label>
+              <select name="color" id="color">
+                <option value=" " disabled selected>Choose option</option>
+                <option value="red">Red</option>
+                <option value="blue">Blue</option>
+                <option value="green">Green</option>
+                <option value="black">Black</option>
+                <option value="grey">Grey</option>
+                <option value="yellow">Yellow</option>
+                <option value="pink">Pink</option>
+              </select>
+
+              <label for="category">Category</label>
+              <select name="category" id="category">
+                <option value=" " disabled selected>Choose option</option>
+                <option value="carry-ons">Carry-ons</option>
+                <option value="suitcases">Suitcases</option>
+                <option value="luggage sets">Luggage sets</option>
+                <option value="kids' luggage">Kids' luggage</option>
+              </select>
+            </div>
+
+            <div class="add-controls">
+              <div class="quantity-control">
+                <button class="decrease">-</button>
+                <p class="quantity">1</p>
+                <button class="increase">+</button>
+              </div>
+              <button type="submit" class="btn">Add To Cart</button>
+            </div>
+          </form>
+
+          <div class="payment">
+            <p class="payment-text">Payment:</p>
+            <div class="payment-methods">
+              <img src="/src/assets/icons/visa-pay-logo.svg" alt="Visa">
+              <img src="/src/assets/icons/american-express-pay-logo.svg" alt="American Express">
+              <img src="/src/assets/icons/master-card-pay-logo.svg" alt="Master Card">
+              <img src="/src/assets/icons/paypal-pay-logo.svg" alt="PayPal">
+            </div>
+          </div>
+        </div>
+      </div>
+    </article>
     <section class="product-tabs">
       <div class="container">
         <ul class="tabs">
@@ -164,7 +252,28 @@
             </div>
           </div>
 
-          <div class="tab-panel" id="shipping"></div>
+          <div class="tab-panel" id="shipping">
+            <p>Quisque varius eget urna sit amet luctus. Suspendisse potenti. Curabitur ac placerat est, sit amet
+              sodales
+              risus. Pellentesque viverra dui auctor,
+              ullamcorper turpis pharetra, facilisis quam.</p>
+            <p>Etiam a ex at
+              ante tincidunt imperdiet. Nunc congue ex vel nisl viverra, sit amet aliquet lectus ullamcorper. Ut non est
+              nisi. Pellentesque tristique
+              pretium
+              dolor eu commodo. Proin iaculis nibh vitae lectus mollis bibendum. Quisque varius eget urna sit amet
+              luctus.
+              Suspendisse potenti.
+              Curabitur ac placerat est, sit amet sodales risus. Pellentesque viverra dui auctor, ullamcorper turpis
+              pharetra, facilisis quam.
+            </p>
+            <p>Proin iaculis nibh vitae lectus mollis bibendum. Quisque varius eget urna sit amet luctus. Suspendisse
+              potenti. Curabitur ac placerat est, sit amet sodales
+              risus. Pellentesque viverra dui auctor, ullamcorper turpis pharetra, facilisis quam. Proin iaculis nibh
+              vitae
+              lectus
+              mollis bibendum.</p>
+          </div>
         </div>
       </div>
     </section>
@@ -313,7 +422,7 @@
     </div>
     <div class="copyright">© Copyright 2025</div>
   </footer>
-  <script type="module" src="../../dist/js/product.js"></script>
+  <script type="module" src="../../dist/js/main.js"></script>
 </body>
 
 </html>

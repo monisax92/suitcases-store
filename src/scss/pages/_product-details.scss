@@ -1,3 +1,83 @@
+article.product-details {
+	.container {
+		@include flex($justify: space-between, $align: stretch, $gap: 3rem);
+		margin-top: 3rem;
+		margin-bottom: 5rem;
+
+		& > * {
+			flex: 1;
+		}
+
+		.product-photos {
+			@include flex($direction: column, $gap: 1rem);
+
+			&-main {
+				width: 100%;
+				img {
+					width: 100%;
+				}
+			}
+
+			&-miniatures {
+				@include flex(space-between, 1rem);
+				img {
+					max-width: 100%;
+				}
+			}
+		}
+
+		.product-info {
+			h2 {
+				font-weight: 700;
+				font-size: $font-title-sm;
+				line-height: 1.5;
+				margin-bottom: 1rem;
+			}
+
+			.product-stars-rating {
+				@include flex(flex-start, 1rem);
+
+				color: $font-middle-dark;
+
+				span.reviews-plural {
+					display: none;
+				}
+			}
+
+			& > p {
+				margin-top: 2rem;
+				margin-bottom: 2rem;
+
+				&.product-price {
+					margin-top: 1rem;
+					margin-bottom: 1rem;
+					font-weight: 700;
+					font-size: $font-lg;
+				}
+			}
+
+			form {
+				margin-bottom: 2rem;
+			}
+
+			.payment {
+				@include flex($justify: flex-start, $gap: 2rem);
+				padding: 1rem 0;
+
+				&-text {
+					font-weight: 700;
+					font-size: $font-lg;
+					color: $font-middle-light;
+				}
+
+				&-methods {
+					@include flex($gap: 1rem);
+				}
+			}
+		}
+	}
+}
+
 section.product-tabs {
 	.tabs {
 		@include flex($gap: 6rem);
@@ -97,6 +177,12 @@ section.product-tabs {
 						@include flex(flex-start, 1rem);
 						margin-bottom: 2rem;
 					}
+				}
+			}
+
+			&#shipping {
+				p {
+					margin-bottom: 1rem;
 				}
 			}
 		}

@@ -12,7 +12,7 @@
     "allowJs": false,                    
   },
   "include": [
-    "src/ts/**/*.ts"
+    "src/ts/main.ts"
   ],
   "exclude": [
     "node_modules",
