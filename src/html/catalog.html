@@ -13,7 +13,7 @@
   <title>Best shop | Catalog</title>
 </head>
 
-<body>
+<body data-page="catalog">
   <header>
     <div class="header-top container">
       <div class="social-icons">
@@ -34,12 +34,15 @@
         <p class="logo-text">BEST SHOP</p>
       </a>
       <div class="user-icons">
-        <a href="#">
-          <img src="../assets/icons/user.svg" alt="User account">
-        </a>
-        <a href="./cart.html">
-          <img src="../assets/icons/shopping-cart.svg" alt="Shopping cart">
-        </a>
+        <button id="login-btn">
+          <img src="/src/assets/icons/user.svg" alt="User account">
+        </button>
+        <div class="cart-wrapper">
+          <a href="/src/html/cart.html" class="cart-link">
+            <img src="/src/assets/icons/shopping-cart.svg" alt="Shopping cart">
+            <span id="cart-count" class="cart-count">0</span>
+          </a>
+        </div>
       </div>
     </div>
     <hr class="container" />
@@ -60,7 +63,7 @@
       </div>
 
       <div class="controls">
-        <button class="filter-toggle">
+        <button class="filter-toggle" id="filter-toggle">
           <svg role="img" aria-label="Filters" xmlns="http://www.w3.org/2000/svg" width="32" height="32"
             viewBox="0 0 17 16">
             <path fill-rule="evenodd" clip-rule="evenodd"
@@ -86,24 +89,41 @@
         </div>
       </div>
     </section>
-    <section class="filters-section active">
+    <section class="filters-section">
       <div class="filters">
         <div class="filter-choice">
           <label for="size-filter">Size</label>
           <select name="size" id="size-filter">
             <option value="" selected>Chosen option</option>
+            <option value="S">S</option>
+            <option value="M">M</option>
+            <option value="L">L</option>
+            <option value="XL">XL</option>
+            <option value="S-L">S-L</option>
+            <option value="S, M, XL">S, M, XL</option>
           </select>
         </div>
         <div class="filter-choice">
           <label for="color-filter">Color</label>
           <select name="color" id="color-filter">
             <option value="" selected>Chosen option</option>
+            <option value="red">Red</option>
+            <option value="blue">Blue</option>
+            <option value="green">Green</option>
+            <option value="black">Black</option>
+            <option value="grey">Grey</option>
+            <option value="yellow">Yellow</option>
+            <option value="pink">Pink</option>
           </select>
         </div>
         <div class="filter-choice">
           <label for="category-filter">Category</label>
           <select name="category" id="category-filter">
             <option value="" selected>Chosen option</option>
+            <option value="carry-ons">Carry-ons</option>
+            <option value="suitcases">Suitcases</option>
+            <option value="luggage sets">Luggage sets</option>
+            <option value="kids' luggage">Kids' luggage</option>
           </select>
         </div>
         <div class="filter-choice">

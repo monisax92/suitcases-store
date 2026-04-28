@@ -1,25 +1,32 @@
-// import {} from "./about.js";
-// import "./cart.js";
-// import "./catalog.js";
-// import "./contact.js";
-// import "./home.js";
+import {initLoginModal} from "./components/loginModal.js";
+import {initHomePage} from "./home.js";
+import {initAboutPage} from "./about.js";
+import {initCartPage} from "./cart.js";
+import {initCatalogPage} from "./catalog.js";
+import {initContactPage} from "./contact.js";
 import {initProductPage} from "./product.js";
 
-initProductPage();
+const appPage = document.body.dataset.page;
 
-// activate login modal
-// const user_icon = document.querySelector();
+initLoginModal();
 
-
-
-
-// toggle password visibility 
-const input = document.querySelector<HTMLInputElement>("#password");
-const toggle = document.querySelector(".password-field__toggle");
-
-toggle?.addEventListener("click", () => {
-  if (!input) return;
-
-  const isPassword = input.type === "password";
-  input.type = isPassword ? "text" : "password";
-});
+switch (appPage) {
+  case 'home':
+    initHomePage();
+    break;
+  case 'about':
+    initAboutPage();
+    break;
+  case 'cart':
+    initCartPage();
+    break;
+  case 'catalog':
+    initCatalogPage();
+    break;
+  case "contact":
+    initContactPage();
+    break;
+  case 'product':
+    initProductPage();
+    break;
+}

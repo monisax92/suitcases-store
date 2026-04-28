@@ -13,7 +13,7 @@
   <title>Best shop | Contact us</title>
 </head>
 
-<body>
+<body data-page="contact">
   <header>
     <div class="header-top container">
       <div class="social-icons">
@@ -34,12 +34,15 @@
         <p class="logo-text">BEST SHOP</p>
       </a>
       <div class="user-icons">
-        <a href="#">
-          <img src="../assets/icons/user.svg" alt="User account">
-        </a>
-        <a href="./cart.html">
-          <img src="../assets/icons/shopping-cart.svg" alt="Shopping cart">
-        </a>
+        <button id="login-btn">
+          <img src="/src/assets/icons/user.svg" alt="User account">
+        </button>
+        <div class="cart-wrapper">
+          <a href="/src/html/cart.html" class="cart-link">
+            <img src="/src/assets/icons/shopping-cart.svg" alt="Shopping cart">
+            <span id="cart-count" class="cart-count">0</span>
+          </a>
+        </div>
       </div>
     </div>
     <hr class="container" />

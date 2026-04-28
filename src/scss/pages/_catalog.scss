@@ -150,7 +150,7 @@ section.catalog-top {
 		flex: 3;
 
 		.cards-group {
-			@include flex($gap: 1rem);
+			@include flex($align: flex-start, $gap: 1rem);
 			row-gap: 4rem;
 			justify-content: flex-start;
 			flex-wrap: wrap;
@@ -158,10 +158,19 @@ section.catalog-top {
 
 		.pagination {
 			@include flex(space-between);
-			// margin-top: 2rem;
+			margin-top: 3rem;
 
-			button.active {
-				background: $main-color;
+			button {
+				background-color: transparent;
+				border: none;
+				height: 2.5rem;
+				width: 2.5rem;
+				border-radius: 5px;
+
+				&.active {
+					background: $main-color;
+					color: $font-light;
+				}
 			}
 
 			.pages {
