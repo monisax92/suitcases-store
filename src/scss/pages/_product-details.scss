@@ -1,6 +1,6 @@
 article.product-details {
 	.container {
-		@include flex($justify: space-between, $align: stretch, $gap: 3rem);
+		@include flex($justify: space-between, $align: flex-start, $gap: 3rem);
 		margin-top: 3rem;
 		margin-bottom: 5rem;
 

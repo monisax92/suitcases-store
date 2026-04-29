@@ -49,10 +49,11 @@ section {
 			right: 0;
 			top: 50%;
 			transform: translateY(-50%);
+			width: 60%;
+			object-fit: cover;
 
 			img {
-				height: 625px;
-				width: auto;
+				width: 100%;
 				display: block;
 			}
 		}

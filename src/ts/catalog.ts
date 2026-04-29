@@ -1,5 +1,6 @@
 import { loadProducts } from "./data/products.js";
 import type { Product } from "./types/product.js";
+import {createProductCard} from "./components/productCard.js";
 
 const ITEMS_PER_PAGE = 12;
 
@@ -34,25 +35,21 @@ function renderProducts(products: Product[], page: number) {
   const pageItems = products.slice(start, end);
 
   pageItems.forEach((p) => {
-    const el = document.createElement("div");
-
-    el.className = "product-card";
-    el.innerHTML = `
-      <div class="img-container">
-        <img src="${p.imageUrl}" alt="Product photo">
-      </div>
-      <div class="product-info">
-        <p class="product-info-description">${p.name}</p>
-        <p class="product-info-price">$${p.price}</p>
-        <button class="btn">Add To Cart</button>
-      </div>
-    `;
-
-    container.appendChild(el);
+    
+    const productCard = createProductCard(p, {
+      type: "add",
+      onAddToCart: (p) => {
+        // cart.addProduct(p);
+        // updateCartCounter(cart.getCount());
+      }
+    }); 
+    container.appendChild(productCard);
   });
 
   updateResults(products.length, start, end);
 }
+
+
 
 // PAGINATION
 function renderPagination(totalItems: number) {
@@ -131,3 +128,4 @@ function toggleFiltersSection() {
     section?.classList.toggle("active");
   });
 }
+
