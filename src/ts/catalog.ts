@@ -1,7 +1,8 @@
 import { loadProducts } from "./data/products.js";
 import type { Product } from "./types/product.js";
-import type { SortOption } from "./types/sort";
+import type { SortOption } from "./types/sort.js";
 import { createProductCard } from "./components/productCard.js";
+import { getRandomProducts } from "./utils/getRandomProducts.js";
 
 const ITEMS_PER_PAGE = 12;
 
@@ -15,6 +16,7 @@ export function initCatalogPage() {
   initSorting();
   // initFiltering();
   // initSearch();
+  initTopBestSets();
   toggleFiltersSection();
 }
 
@@ -113,6 +115,55 @@ function updateResults(total: number, start: number, end: number) {
   fromEl.textContent = String(start + 1);
   toEl.textContent = String(Math.min(end, total));
   totalEl.textContent = String(total);
+}
+
+// TOP BEST SETS SECTION
+async function initTopBestSets() {
+  const container = document.querySelector(
+    ".top-best-sets"
+  ) as HTMLElement;
+
+  if (!container) return;
+
+  const products = await loadProducts();
+
+  const sets = getLuggageSets(products);
+  const randomSets = getRandomProducts(sets, 5);
+
+  randomSets.forEach(product => {
+    const card = createBestSetCard(product);
+    container.appendChild(card);
+  });
+}
+
+function getLuggageSets(products: Product[]): Product[] {
+  return products.filter(p => p.category === "luggage sets");
+}
+
+function createBestSetCard(product: Product): HTMLElement {
+  const el = document.createElement("div");
+  el.className = "best-set-card";
+
+  el.innerHTML = `
+    <div class="img-div">
+      <img src="${product.imageUrl}" alt="">
+    </div>
+    <div>
+      <p>${product.name}</p>
+      <div class="stars-rating">
+        <img src="/src/assets/stars.svg" alt="">
+      </div>
+      <p>$${product.price}</p>
+    </div>
+  `;
+
+  el.addEventListener("click", () => {
+    window.location.href = `/src/html/product-details.html?id=${product.id}`;
+  });
+
+  el.style.cursor = "pointer";
+
+  return el;
 }
 
 // FILTER TOGGLE
