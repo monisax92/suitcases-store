@@ -1,15 +1,20 @@
 import { loadProducts } from "./data/products.js";
 import type { Product } from "./types/product.js";
-import {createProductCard} from "./components/productCard.js";
+import type { SortOption } from "./types/sort";
+import { createProductCard } from "./components/productCard.js";
 
 const ITEMS_PER_PAGE = 12;
 
 let allProducts: Product[] = [];
 let filteredProducts: Product[] = [];
 let currentPage = 1;
+let currentSort: SortOption = "default";
 
 export function initCatalogPage() {
   initCatalog();
+  initSorting();
+  // initFiltering();
+  // initSearch();
   toggleFiltersSection();
 }
 
@@ -42,8 +47,6 @@ function renderProducts(products: Product[], page: number) {
 
   updateResults(products.length, start, end);
 }
-
-
 
 // PAGINATION
 function renderPagination(totalItems: number) {
@@ -112,7 +115,6 @@ function updateResults(total: number, start: number, end: number) {
   totalEl.textContent = String(total);
 }
 
-
 // FILTER TOGGLE
 function toggleFiltersSection() {
   const btn = document.getElementById("filter-toggle") as HTMLElement;
@@ -121,5 +123,49 @@ function toggleFiltersSection() {
   btn?.addEventListener("click", () => {
     section?.classList.toggle("active");
   });
+}
+
+
+// SORTING
+function initSorting() {
+  const select = document.querySelector(".sort-select") as HTMLSelectElement;
+
+  select.addEventListener("change", () => {
+    currentSort = select.value as SortOption;
+    applySort();
+  });
+}
+
+function sortProducts(products: Product[], option: SortOption): Product[] {
+  const arr = [...products];
+
+  switch (option) {
+    case "price-asc":
+      return arr.sort((a, b) => a.price - b.price);
+
+    case "price-desc":
+      return arr.sort((a, b) => b.price - a.price);
+
+    case "rating":
+      return arr.sort((a, b) => (b.rating ?? 0) - (a.rating ?? 0));
+
+    case "popularity":
+      return arr.sort((a, b) => (b.popularity ?? 0) - (a.popularity ?? 0));
+
+    default:
+      return arr;
+  }
+}
+
+function applySort() {
+  let base = [...filteredProducts];
+
+  if (currentSort === "default") {
+    base = [...allProducts];
+  }
+
+  filteredProducts = sortProducts(base, currentSort);
+  currentPage = 1;
+  render();
 }
 
