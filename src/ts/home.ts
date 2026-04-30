@@ -17,13 +17,7 @@ async function initSelectedProducts() {
     p.blocks && p.blocks.indexOf("Selected Products") !== -1
   );
 
-  renderProductList(container, selected, {
-    type: "add",
-    // onAddToCart: (product) => {
-      // cart.addProduct(product);
-      // updateCartCounter(cart.getCount());
-    // }
-  });
+  renderProductList(container, selected, "add");
 }
 
 async function initNewProducts() {
@@ -39,7 +33,5 @@ async function initNewProducts() {
     p.blocks && p.blocks.indexOf("New Products Arrival") !== -1
   );
 
-  renderProductList(container, newProducts, {
-    type: "view"
-  });
+  renderProductList(container, newProducts, "view");
 }

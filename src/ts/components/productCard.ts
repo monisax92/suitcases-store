@@ -1,12 +1,7 @@
 import type {Product} from "../types/product.js";
+import {cart} from "../core/Cart.js";
 
-export function createProductCard(
-  product: Product,
-  options: {
-    type: "add" | "view";
-    onAddToCart?: (product: Product) => void;
-  }
-) {
+export function createProductCard(product: Product, type: "add" | "view") {
   const el = document.createElement("div");
   el.className = "product-card";
 
@@ -23,26 +18,28 @@ export function createProductCard(
   `;
 
   const button = el.querySelector("button")!;
-  const img = el.querySelector("img")!;
 
   const goToProduct = () => {
-    window.location.href = `html/product-details.html?id=${product.id}`;
+    window.location.href = `/src/html/product-details.html?id=${product.id}`;
   };
 
-  if (options.type === "view") {
+  if (type === "view") {
     button.textContent = "View Product";
     button.addEventListener("click", goToProduct);
   }
 
-  if (options.type === "add") {
+  if (type === "add") {
     button.textContent = "Add To Cart";
+    button.style.cursor = "default";
 
-    button.addEventListener("click", () => {
-      options.onAddToCart?.(product);
+    button.addEventListener("click", (e) => {
+      e.stopPropagation();
+
+      cart.addProduct(product, "", "");
     });
 
-    img.addEventListener("click", goToProduct);
-    img.style.cursor = "pointer";
+    el.addEventListener("click", goToProduct);
+    el.style.cursor = "pointer";
   }
 
   return el;

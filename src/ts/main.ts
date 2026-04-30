@@ -7,13 +7,17 @@ import {initCartPage} from "./cart.js";
 import {initCatalogPage} from "./catalog.js";
 import {initContactPage} from "./contact.js";
 import {initProductPage} from "./product-details.js";
+import {cart} from "./core/Cart.js";
 
 const appPage = document.body.dataset.page;
 
 initLoginModal();
-updateCartCounter(0);
 initGoToCatalogBtns();
 
+cart.setOnChange(() => {
+  updateCartCounter(cart.getCount());
+});
+updateCartCounter(cart.getCount());
 
 
 switch (appPage) {

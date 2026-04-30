@@ -1,4 +1,5 @@
 import { loadProducts } from "./data/products.js";
+import {cart} from "./core/Cart.js";
 import { Product } from "./types/product.js";
 import {getRandomProducts} from "./utils/getRandomProducts.js";
 import { renderProductList } from "./components/productsList.js";
@@ -8,33 +9,19 @@ export async function initProductPage() {
   const productData = await getProductData(productId);
 
   renderSpecificProductPage(productData);
+
+  if (productData) {
+    initAddToCart(productData);
+  }
+
+  initQuantityControls();
   initYouMayAlsoLike(productData);
 
   initTabs();
   initReviewForm();
 }
 
-async function initYouMayAlsoLike(currentProduct: Product | null) {
-  const container = document.querySelector<HTMLElement>(
-    ".may_like .cards-group"
-  );
 
-  if (!container || !currentProduct) return;
-
-  const products = await loadProducts();
-
-  const filtered = products.filter(p => p.id !== currentProduct.id);
-
-  const randomProducts = getRandomProducts(filtered, 4);
-
-  renderProductList(container, randomProducts, {
-    type: "add",
-    // onAddToCart: (product) => {
-    //   cart.addProduct(product);
-    //   updateCartCounter(cart.getCount());
-    // }
-  });
-}
 
 function getProductIdFromURL(): string | null { 
   const params: URLSearchParams = new URLSearchParams(window.location.search); 
@@ -71,6 +58,59 @@ function renderSpecificProductPage (productData: Product | null) {
   container.querySelector(".product-name")!.textContent = productData.name; 
   container.querySelector(".product-price span")!.textContent = String(productData.price); 
   container.querySelector(".product-photos-main img")!.setAttribute("src", productData.imageUrl); 
+}
+
+function initQuantityControls() {
+  const decreaseBtn = document.querySelector<HTMLButtonElement>(".decrease");
+  const increaseBtn = document.querySelector<HTMLButtonElement>(".increase");
+  const quantityEl = document.querySelector<HTMLElement>(".quantity");
+
+  if (!decreaseBtn || !increaseBtn || !quantityEl) return;
+
+  let quantity = 1;
+
+  const updateUI = () => {
+    quantityEl.textContent = String(quantity);
+    decreaseBtn.disabled = quantity === 1;
+  };
+
+  decreaseBtn.addEventListener("click", (e) => {
+    e.preventDefault();
+
+    if (quantity > 1) {
+      quantity--;
+      updateUI();
+    }
+  });
+
+  increaseBtn.addEventListener("click", (e) => {
+    e.preventDefault();
+    quantity++;
+    updateUI();
+  });
+
+  updateUI(); //initial display
+}
+
+function initAddToCart(product: Product) {
+  const form = document.querySelector(".add-product-form");
+
+  if (!form) return;
+
+  form.addEventListener("submit", (e) => {
+    e.preventDefault();
+
+    const quantity = Number(
+      document.querySelector(".quantity")?.textContent || 1
+    );
+
+    const size = (document.querySelector("#size") as HTMLSelectElement)?.value;
+    const color = (document.querySelector("#color") as HTMLSelectElement)?.value;
+
+    for (let i = 0; i < quantity; i++) {
+      cart.addProduct(product, size, color);
+    }
+  });
 }
 
 function initTabs() {
@@ -116,4 +156,20 @@ function initReviewForm() {
       errorMsg.classList.add("is-visible");
     }
   });
+}
+
+async function initYouMayAlsoLike(currentProduct: Product | null) {
+  const container = document.querySelector<HTMLElement>(
+    ".may_like .cards-group"
+  );
+
+  if (!container || !currentProduct) return;
+
+  const products = await loadProducts();
+
+  const filtered = products.filter(p => p.id !== currentProduct.id);
+
+  const randomProducts = getRandomProducts(filtered, 4);
+
+  renderProductList(container, randomProducts, "add");
 }

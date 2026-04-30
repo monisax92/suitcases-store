@@ -4,15 +4,12 @@ import { createProductCard } from "./productCard.js";
 export function renderProductList(
   container: HTMLElement,
   products: Product[],
-  options: {
-    type: "add" | "view";
-    onAddToCart?: (product: Product) => void;
-  }
+  type: "add" | "view"
 ) {
   container.innerHTML = "";
 
   products.forEach((product) => {
-    const card = createProductCard(product, options);
+    const card = createProductCard(product, type);
     container.appendChild(card);
   });
 }

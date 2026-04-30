@@ -36,13 +36,7 @@ function renderProducts(products: Product[], page: number) {
 
   pageItems.forEach((p) => {
     
-    const productCard = createProductCard(p, {
-      type: "add",
-      onAddToCart: (p) => {
-        // cart.addProduct(p);
-        // updateCartCounter(cart.getCount());
-      }
-    }); 
+    const productCard = createProductCard(p, "add"); 
     container.appendChild(productCard);
   });
 
