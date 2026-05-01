@@ -1,8 +1,9 @@
 import { loadProducts } from "./data/products.js";
-import {cart} from "./core/Cart.js";
+import { cart } from "./core/Cart.js";
 import { Product } from "./types/product.js";
-import {getRandomProducts} from "./utils/getRandomProducts.js";
+import { getRandomProducts } from "./utils/getRandomProducts.js";
 import { renderProductList } from "./components/productsList.js";
+import { showToast } from "./components/toast.js";
 
 export async function initProductPage() {
   const productId = getProductIdFromURL();
@@ -136,24 +137,19 @@ function initTabs() {
 
 function initReviewForm() {
   const form = document.querySelector<HTMLFormElement>(".review-form");
-  const successMsg = document.querySelector<HTMLElement>(".form-message--success");
-  const errorMsg = document.querySelector<HTMLElement>(".form-message--error");
 
-  if (!form || !successMsg || !errorMsg) return;
+  if (!form ) return;
 
   form.addEventListener("submit", (e) => {
     e.preventDefault();
 
     const isSuccess = true; // fake success
 
-    successMsg.classList.remove("is-visible");
-    errorMsg.classList.remove("is-visible");
-
     if (isSuccess) {
-      successMsg.classList.add("is-visible");
+      showToast("Review was successfully sent!", "success");
       form.reset();
     } else {
-      errorMsg.classList.add("is-visible");
+      showToast("Something went wrong, your review was not sent.", "error");
     }
   });
 }

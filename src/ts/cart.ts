@@ -1,4 +1,5 @@
 import {cart} from "./core/Cart.js";
+import {showToast} from "./components/toast.js";
 
 export function initCartPage () {
   renderCartPage();
@@ -126,6 +127,6 @@ function initCartControls() {
 
   checkoutBtn?.addEventListener("click", () => {
     cart.clear();
-    alert("Thank you for your purchase.");
+    showToast("Thank you for your purchase.", "success");
   });
 }

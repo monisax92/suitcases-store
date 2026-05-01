@@ -22,3 +22,5 @@ This command runs TypeScript compilation and SASS compilation in parallel using 
 * The `salesStatus` field is used for UI labeling only. Pricing discounts are applied globally based on cart total, as specified in requirements.
 
 * Search functionality performs a case-insensitive partial match on product `name` within local JSON data. In case of multiple matches, the first matching product is used for redirection to the Product Details page.
+
+* A reusable Toast component was implemented for user feedback (e.g. "Product not found", "Thank you for your purchase.").

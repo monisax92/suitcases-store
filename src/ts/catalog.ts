@@ -2,6 +2,7 @@ import { loadProducts } from "./data/products.js";
 import type { Product } from "./types/product.js";
 import type { SortOption } from "./types/sort.js";
 import { createProductCard } from "./components/productCard.js";
+import { showToast } from "./components/toast.js";
 import { getRandomProducts } from "./utils/getRandomProducts.js";
 
 const ITEMS_PER_PAGE = 12;
@@ -325,7 +326,7 @@ function initSearch() {
     if (found) {
       window.location.href = `/src/html/product-details.html?id=${found.id}`;
     } else {
-      alert("Product not found"); //TODO
+      showToast("Product not found", "error");
     }
   };
 
