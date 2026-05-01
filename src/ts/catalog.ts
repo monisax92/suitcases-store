@@ -14,7 +14,7 @@ let currentSort: SortOption = "default";
 export function initCatalogPage() {
   initCatalog();
   initSorting();
-  // initFiltering();
+  initFiltering();
   initSearch();
   initTopBestSets();
   toggleFiltersSection();
@@ -28,8 +28,10 @@ async function initCatalog() {
 }
 
 function render() {
-  renderProducts(filteredProducts, currentPage);
-  renderPagination(filteredProducts.length);
+  const productsToShow = getVisibleProducts();
+
+  renderProducts(productsToShow, currentPage);
+  renderPagination(productsToShow.length);
 }
 
 // PRODUCTS RENDERING
@@ -112,8 +114,14 @@ function updateResults(total: number, start: number, end: number) {
   const toEl = document.getElementById("to") as HTMLElement;
   const totalEl = document.getElementById("total-pages") as HTMLElement;
 
-  fromEl.textContent = String(start + 1);
-  toEl.textContent = String(Math.min(end, total));
+  if (total === 0) {
+    fromEl.textContent = "0";
+    toEl.textContent = "0";
+  } else {
+    fromEl.textContent = String(start + 1);
+    toEl.textContent = String(Math.min(end, total));
+  }
+
   totalEl.textContent = String(total);
 }
 
@@ -176,6 +184,81 @@ function toggleFiltersSection() {
   });
 }
 
+// FILTERING
+function initFiltering() {
+  const sizeSelect = document.getElementById("size-filter") as HTMLSelectElement;
+  const colorSelect = document.getElementById("color-filter") as HTMLSelectElement;
+  const categorySelect = document.getElementById("category-filter") as HTMLSelectElement;
+  const salesCheckbox = document.getElementById("sales-filter") as HTMLInputElement;
+
+  const clearBtn = document.querySelector(".btns-div .btn") as HTMLButtonElement;
+  const hideBtn = document.querySelectorAll(".btns-div .btn")[1] as HTMLButtonElement;
+
+  if (!sizeSelect || !colorSelect || !categorySelect || !salesCheckbox) return;
+
+  const syncFilterUI = () => {
+    sizeSelect.classList.toggle("active", sizeSelect.value !== "");
+    colorSelect.classList.toggle("active", colorSelect.value !== "");
+    categorySelect.classList.toggle("active", categorySelect.value !== "");
+
+    const salesWrapper = salesCheckbox.closest(".radio-div");
+
+    if (salesWrapper) {
+      salesWrapper.classList.toggle("active", salesCheckbox.checked);
+    }
+  };
+
+  const applyFilters = () => {
+    const size = sizeSelect.value;
+    const color = colorSelect.value;
+    const category = categorySelect.value;
+    const onSale = salesCheckbox.checked;
+
+    filteredProducts = allProducts.filter((product) => {
+      let match = true;
+
+      if (size && product.size !== size) match = false;
+      if (color && product.color !== color) match = false;
+      if (category && product.category !== category) match = false;
+      if (onSale && !product.salesStatus) match = false;
+
+      return match;
+    });
+
+    currentPage = 1;
+    syncFilterUI();
+    render();
+  };
+
+  sizeSelect.addEventListener("change", applyFilters);
+  colorSelect.addEventListener("change", applyFilters);
+  categorySelect.addEventListener("change", applyFilters);
+  salesCheckbox.addEventListener("change", applyFilters);
+  salesCheckbox.addEventListener("click", applyFilters);
+
+  // clear filters
+  clearBtn.addEventListener("click", () => {
+    sizeSelect.value = "";
+    colorSelect.value = "";
+    categorySelect.value = "";
+    salesCheckbox.checked = false;
+
+    filteredProducts = [...allProducts];
+    currentPage = 1;
+    currentSort = "default";
+
+    syncFilterUI();
+    render();
+  });
+
+  // hide filters section
+  hideBtn.addEventListener("click", () => {
+    const section = document.querySelector(".filters-section");
+    section?.classList.remove("active");
+  });
+
+  syncFilterUI();
+}
 
 // SORTING
 function initSorting() {
@@ -185,6 +268,16 @@ function initSorting() {
     currentSort = select.value as SortOption;
     applySort();
   });
+}
+
+function getVisibleProducts(): Product[] {
+  let result = [...filteredProducts];
+
+  if (currentSort !== "default") {
+    result = sortProducts(result, currentSort);
+  }
+
+  return result;
 }
 
 function sortProducts(products: Product[], option: SortOption): Product[] {
@@ -209,13 +302,6 @@ function sortProducts(products: Product[], option: SortOption): Product[] {
 }
 
 function applySort() {
-  let base = [...filteredProducts];
-
-  if (currentSort === "default") {
-    base = [...allProducts];
-  }
-
-  filteredProducts = sortProducts(base, currentSort);
   currentPage = 1;
   render();
 }
