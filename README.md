@@ -20,3 +20,5 @@ This command runs TypeScript compilation and SASS compilation in parallel using 
 * Cart merging logic uses product `id` instead of product `name`. Although requirements mention merging by `name`, `id` was used as a unique identifier to prevent incorrect merging of different products that may share the same `name` but differ in other attributes (e.g. `price` or `imageURL`).
 
 * The `salesStatus` field is used for UI labeling only. Pricing discounts are applied globally based on cart total, as specified in requirements.
+
+* Search functionality performs a case-insensitive partial match on product `name` within local JSON data. In case of multiple matches, the first matching product is used for redirection to the Product Details page.

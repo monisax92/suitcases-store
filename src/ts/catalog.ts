@@ -15,7 +15,7 @@ export function initCatalogPage() {
   initCatalog();
   initSorting();
   // initFiltering();
-  // initSearch();
+  initSearch();
   initTopBestSets();
   toggleFiltersSection();
 }
@@ -218,5 +218,38 @@ function applySort() {
   filteredProducts = sortProducts(base, currentSort);
   currentPage = 1;
   render();
+}
+
+// SEARCH
+function initSearch() {
+  const input = document.querySelector(".search-field__input") as HTMLInputElement;
+  const button = document.querySelector(".search-field__icon") as HTMLButtonElement;
+
+  if (!input || !button) return;
+
+  const handleSearch = () => {
+    const query = input.value.trim().toLowerCase();
+
+    if (!query) return;
+
+    const found = allProducts.find(product =>
+      product.name.toLowerCase().indexOf(query) !== -1
+    );
+
+    if (found) {
+      window.location.href = `/src/html/product-details.html?id=${found.id}`;
+    } else {
+      alert("Product not found"); //TODO
+    }
+  };
+
+  // trigger search both on search-icon click & on "Enter" press
+  button.addEventListener("click", handleSearch);
+
+  input.addEventListener("keydown", (e) => {
+    if (e.key === "Enter") {
+      handleSearch();
+    }
+  });
 }
 
