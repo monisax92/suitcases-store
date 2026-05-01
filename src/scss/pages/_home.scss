@@ -12,6 +12,7 @@ section {
 		}
 	}
 }
+
 .hero-homepage {
 	.hero-bg {
 		background-color: $bg_secondary_color;
@@ -110,6 +111,20 @@ section {
 }
 
 .travel-suitcases {
+	.slider-controls {
+		@include flex(space-between);
+		margin-top: 1rem;
+	}
+
+	.slider-btn {
+		background: $main-color;
+		color: white;
+		font-weight: 900;
+		border: none;
+		border-radius: 3px;
+		padding: 0.5rem 1rem;
+	}
+
 	.cards-group {
 		@include flex(space-between, 2rem);
 		flex-wrap: wrap;
@@ -117,6 +132,14 @@ section {
 		.card-bg {
 			max-width: 20rem;
 			flex: 1 1 calc(25% - 2rem);
+			transition:
+				transform 0.5s ease,
+				box-shadow 0.5s ease;
+
+			&:hover {
+				transform: scale(1.05);
+				box-shadow: $box-shadow;
+			}
 
 			&-1 {
 				background-image: url('../src/assets/travel-card1.png');

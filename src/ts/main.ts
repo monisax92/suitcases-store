@@ -1,5 +1,6 @@
 import {initLoginModal} from "./components/loginModal.js";
 import {updateCartCounter} from "./components/cartCounter.js";
+import {initCatalogTabDropdown} from "./components/dropdown.js";
 import {initGoToCatalogBtns} from "./utils/goToCatalogBtns.js";
 import {initHomePage} from "./home.js";
 import {initAboutPage} from "./about.js";
@@ -11,6 +12,7 @@ import {cart} from "./core/Cart.js";
 
 const appPage = document.body.dataset.page;
 
+initCatalogTabDropdown();
 initLoginModal();
 initGoToCatalogBtns();
 

@@ -2,8 +2,42 @@ import { loadProducts } from "./data/products.js";
 import { renderProductList } from "./components/productsList.js";
 
 export function initHomePage() {
+  initTravelSlider();
   initSelectedProducts();
   initNewProducts();
+}
+
+function initTravelSlider() {
+  const container = document.querySelector(".travel-suitcases");
+  if (!container) return;
+
+  const cardsWrapper = container.querySelector(".cards-group") as HTMLElement;
+  const prevBtn = container.querySelector(".prev") as HTMLButtonElement;
+  const nextBtn = container.querySelector(".next") as HTMLButtonElement;
+
+  if (!cardsWrapper || !prevBtn || !nextBtn) return;
+
+  // get initial cards
+  let cards = Array.from(cardsWrapper.children) as HTMLElement[];
+
+  function render() {
+    cardsWrapper.innerHTML = "";
+    cards.forEach(card => cardsWrapper.appendChild(card));
+  }
+
+  // next - move first to end
+  nextBtn.addEventListener("click", () => {
+    const first = cards.shift();
+    if (first) cards.push(first);
+    render();
+  });
+
+  // prev - move last to start
+  prevBtn.addEventListener("click", () => {
+    const last = cards.pop();
+    if (last) cards.unshift(last);
+    render();
+  });
 }
 
 async function initSelectedProducts() {
