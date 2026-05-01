@@ -13,10 +13,12 @@ form {
 			padding: 0.75rem 1rem;
 			width: 100%;
 			border: 2px solid $main_color;
+			font-size: $font-md;
+			color: $font-middle-dark;
+			font-family: 'Montserrat', sans-serif;
 		}
 
 		textarea {
-			min-height: 3rem;
 			min-width: 10rem;
 		}
 
@@ -29,22 +31,36 @@ form {
 		@include flex($gap: 8px);
 
 		input {
-			position: absolute;
-			opacity: 0;
-			width: 0;
-			height: 0;
+			display: none;
 		}
 
 		span.checkbox-box {
-			width: 16px;
-			height: 16px;
+			width: 1rem;
+			height: 1rem;
 			border: 2px solid $font-middle-light;
-			opacity: 50%;
-			display: inline-block;
 			position: relative;
 		}
 
 		span {
+			color: $font-middle-light;
+		}
+
+		input:checked + .checkbox-box {
+			border-color: $main-color;
+		}
+
+		input:checked + .checkbox-box::after {
+			content: '';
+			position: absolute;
+			width: 8px;
+			height: 8px;
+			background: $main-color;
+			top: 50%;
+			left: 50%;
+			transform: translate(-50%, -50%);
+		}
+
+		.checkbox-text {
 			color: $font-middle-light;
 		}
 	}
@@ -130,23 +146,6 @@ form {
 
 	.checkbox {
 		font-size: $font-sm;
-	}
-
-	.form-message {
-		display: none;
-		margin-top: 1rem;
-
-		&--success {
-			color: green;
-		}
-
-		&--error {
-			color: red;
-		}
-
-		&.is-visible {
-			display: block;
-		}
 	}
 }
 

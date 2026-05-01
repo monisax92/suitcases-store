@@ -173,9 +173,8 @@ section.product-tabs {
 						font-size: $font-md;
 					}
 
-					.stars-rating {
-						@include flex(flex-start, 1rem);
-						margin-bottom: 2rem;
+					.review-form {
+						margin-top: 2rem;
 					}
 				}
 			}

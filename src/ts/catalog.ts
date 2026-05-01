@@ -2,6 +2,7 @@ import { loadProducts } from "./data/products.js";
 import type { Product } from "./types/product.js";
 import type { SortOption } from "./types/sort.js";
 import { createProductCard } from "./components/productCard.js";
+import { createStarsRating } from "./components/starsRating.js";
 import { showToast } from "./components/toast.js";
 import { getRandomProducts } from "./utils/getRandomProducts.js";
 
@@ -159,12 +160,17 @@ function createBestSetCard(product: Product): HTMLElement {
     </div>
     <div>
       <p>${product.name}</p>
-      <div class="stars-rating">
-        <img src="/src/assets/stars.svg" alt="">
-      </div>
+      <div class="stars-container"></div>
       <p>$${product.price}</p>
     </div>
   `;
+
+  const starsContainer = el.querySelector(".stars-container");
+
+  if (starsContainer) {
+    const stars = createStarsRating(product.rating ?? 1);
+    starsContainer.appendChild(stars);
+  }
 
   el.addEventListener("click", () => {
     window.location.href = `/src/html/product-details.html?id=${product.id}`;

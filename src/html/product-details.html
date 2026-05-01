@@ -73,9 +73,7 @@
           <h2 class="product-name">Global Explorer Max Comfort
             Suitcase Pro</h2>
           <div class="product-stars-rating">
-            <div class="stars">
-              <img src="../assets/stars.svg" alt="">
-            </div>
+            <div class="stars"></div>
             <p>(<span class="reviews-num">1</span> Client<span class="reviews-plural">s</span> Review)</p>
           </div>
           <p class="product-price">$<span>250</span></p>
@@ -185,16 +183,14 @@
                 <h2><span>1</span> review<span>s</span> for <span>Global Explorer Max Comfort Suitcase Pro</span></h2>
                 <div class="reviews-container">
                   <div class="single-review">
-                    <img src="../assets/customers/review-img.png" alt="">
+                    <img src="/src/assets/customers/review-img.png" alt="">
                     <div class="review">
                       <div class="headline">
                         <p>
                           <span class="review-author">Ella Harper</span>
                           <span class="review-date">/ June 11, 2025</span>
                         </p>
-                        <div class="stars">
-                          <img src="../assets/stars.svg" alt="">
-                        </div>
+                        <div class="stars"></div>
                       </div>
                       <p class="review-content">
                         Proin iaculis nibh vitae lectus mollis bibendum. Quisque
@@ -209,46 +205,28 @@
               <div class="add-review">
                 <h2>Add Review</h2>
                 <p>Your email address won’t be shared with anybody. Required fields have the symbol *</p>
-                <div class="stars-rating">
+                <div class="stars-input">
                   <h3>RATE PRODUCT</h3>
-                  <div>
-                    <img src="../assets/icons/star-icon.svg" alt="1 star">
-                    <img src="../assets/icons/star-icon.svg" alt="2 stars">
-                    <img src="../assets/icons/star-icon.svg" alt="3 stars">
-                    <img src="../assets/icons/star-icon.svg" alt="4 stars">
-                    <img src="../assets/icons/star-icon.svg" alt="5 stars">
-                  </div>
                 </div>
                 <form class="review-form">
                   <div class="form-group">
-                    <textarea name="review" id="review" rows="10"></textarea>
-                    <label for="review">Your Review<span>*</span></label>
+                    <textarea name="review" id="review" placeholder="Your Review *" rows="8"></textarea>
                   </div>
                   <div class="user-data">
                     <div class="form-group">
-                      <input id="name" name="name" type="text" />
-                      <label for="name">Your Name<span>*</span></label>
+                      <input id="name" name="name" type="text" placeholder="Your Name *"/>
                     </div>
                     <div class="form-group">
-                      <input id="email" name="email" type="email" />
-                      <label for="email">Your Email<span>*</span></label>
+                      <input id="email" name="email" type="email" placeholder="Your Email *"/>
                     </div>
                   </div>
                   <label class="checkbox">
                     <input id="save-review-data" type="checkbox" />
                     <span class="checkbox-box"></span>
-                    <span>Save my name, email, and website in this browser for when I leave another comment</span>
+                    <span class="checkbox-text">Save my name, email, and website in this browser for when I leave another comment</span>
                   </label>
                   <div class="btn-div">
                     <button type="submit" class="btn">SUBMIT</button>
-                  </div>
-
-                  <div class="form-message form-message--success">
-                    Review submitted successfully!
-                  </div>
-
-                  <div class="form-message form-message--error">
-                    Something went wrong. Please try again.
                   </div>
                 </form>
               </div>

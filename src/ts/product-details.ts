@@ -3,6 +3,7 @@ import { cart } from "./core/Cart.js";
 import { Product } from "./types/product.js";
 import { getRandomProducts } from "./utils/getRandomProducts.js";
 import { renderProductList } from "./components/productsList.js";
+import { createStarsRating, createInteractiveStars } from "./components/starsRating.js";
 import { showToast } from "./components/toast.js";
 
 export async function initProductPage() {
@@ -19,10 +20,9 @@ export async function initProductPage() {
   initYouMayAlsoLike(productData);
 
   initTabs();
+  initReviewStars();
   initReviewForm();
 }
-
-
 
 function getProductIdFromURL(): string | null { 
   const params: URLSearchParams = new URLSearchParams(window.location.search); 
@@ -44,6 +44,15 @@ function renderNotFound(container: Element) {
   container.querySelector(".product-price span")!.textContent = "0";
   container.querySelector(".product-photos-main img")!
     .setAttribute("src", "/src/assets/placeholder.svg");
+
+  const starsWrapper = container.querySelector(".product-stars-rating .stars");
+
+  if (starsWrapper) {
+    starsWrapper.innerHTML = "";
+
+    const stars = createStarsRating(5);
+    starsWrapper.appendChild(stars);
+  }
 }
 
 function renderSpecificProductPage (productData: Product | null) {
@@ -59,6 +68,15 @@ function renderSpecificProductPage (productData: Product | null) {
   container.querySelector(".product-name")!.textContent = productData.name; 
   container.querySelector(".product-price span")!.textContent = String(productData.price); 
   container.querySelector(".product-photos-main img")!.setAttribute("src", productData.imageUrl); 
+
+  const starsWrapper = container.querySelector(".product-stars-rating .stars");
+
+  if (starsWrapper) {
+    starsWrapper.innerHTML = "";
+
+    const stars = createStarsRating(productData.rating ?? 1);
+    starsWrapper.appendChild(stars);
+  }
 }
 
 function initQuantityControls() {
@@ -135,21 +153,51 @@ function initTabs() {
   });
 }
 
+function initReviewStars() {
+  const starsWrapper = document.querySelector(".single-review .stars");
+
+  if (!starsWrapper) return;
+
+  starsWrapper.innerHTML = "";
+
+  const stars = createStarsRating(4);
+  starsWrapper.appendChild(stars);
+}
+
 function initReviewForm() {
   const form = document.querySelector<HTMLFormElement>(".review-form");
 
   if (!form ) return;
 
+  const starsContainer = document.querySelector<HTMLElement>(".stars-input");
+  if (!starsContainer) return;
+  
+  const starsInstance = createInteractiveStars();
+  starsContainer.appendChild(starsInstance.el);
+
   form.addEventListener("submit", (e) => {
     e.preventDefault();
 
-    const isSuccess = true; // fake success
+    const review = (form.querySelector("#review") as HTMLTextAreaElement).value.trim();
+    const name = (form.querySelector("#name") as HTMLInputElement).value.trim();
+    const email = (form.querySelector("#email") as HTMLInputElement).value.trim();
 
-    if (isSuccess) {
+    // basic validation
+    const emailRegex = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+
+    const isValid =
+      review.length > 0 &&
+      name.length > 0 &&
+      emailRegex.test(email);
+
+    if (isValid) {
       showToast("Review was successfully sent!", "success");
       form.reset();
+
+      // reset stars
+      starsInstance.reset();
     } else {
-      showToast("Something went wrong, your review was not sent.", "error");
+      showToast("Please fill all fields correctly!", "error");
     }
   });
 }

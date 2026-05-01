@@ -1,0 +1,33 @@
+.stars-input {
+	@include flex($justify: flex-start, $align: center, $gap: 1rem);
+}
+
+.stars-rating {
+	@include flex($gap: 0.25rem);
+	height: 100%;
+
+	img {
+		height: 1rem;
+	}
+
+	&--interactive {
+		img {
+			cursor: pointer;
+			display: block;
+			transition: transform 0.15s ease;
+
+			&:hover {
+				transform: scale(1.2);
+			}
+		}
+	}
+}
+
+.best-set-card .stars-rating {
+	margin: 0.25rem 0;
+
+	img {
+		width: 0.75rem;
+		height: 0.75rem;
+	}
+}
