@@ -9,7 +9,9 @@
     "ts-compile": "npx tsc --watch",
     "sass-compile": "sass --watch src/scss/main.scss:dist/main.css",
     "serve": "live-server --open=src/index.html",
-    "dev": "concurrently \"npm run ts-compile\" \"npm run sass-compile\" \"npm run serve\""
+    "dev": "concurrently \"npm run ts-compile\" \"npm run sass-compile\" \"npm run serve\"",
+    "lint:ts": "eslint \"src/**/*.ts\"",
+    "lint:css": "stylelint \"src/**/*.scss\""
   },
   "repository": {
     "type": "git",
@@ -20,9 +22,18 @@
   "license": "ISC",
   "type": "commonjs",
   "devDependencies": {
+    "@eslint/js": "^10.0.1",
+    "@typescript-eslint/eslint-plugin": "^8.59.1",
+    "@typescript-eslint/parser": "^8.59.1",
     "concurrently": "^9.2.1",
+    "eslint": "^8.57.1",
+    "globals": "^17.6.0",
     "live-server": "^1.2.2",
     "sass": "^1.99.0",
-    "typescript": "^6.0.2"
+    "stylelint": "^17.9.1",
+    "stylelint-config-standard-scss": "^17.0.0",
+    "stylelint-scss": "^7.0.0",
+    "typescript": "^6.0.2",
+    "typescript-eslint": "^8.59.1"
   }
 }

@@ -18,7 +18,7 @@ function initTravelSlider() {
   if (!cardsWrapper || !prevBtn || !nextBtn) return;
 
   // get initial cards
-  let cards = Array.from(cardsWrapper.children) as HTMLElement[];
+  const cards = Array.from(cardsWrapper.children) as HTMLElement[];
 
   function render() {
     cardsWrapper.innerHTML = "";

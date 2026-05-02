@@ -3,13 +3,11 @@ $bg_main_color: white;
 $bg_secondary_color: #e7e8e9;
 $dark-bg: #504e4a;
 $select-color: #e9e9ed;
-$overlay-dark: rgba(0, 0, 0, 0.4);
-
-$font-dark: #000000;
+$overlay-dark: rgb(0 0 0 / 40%);
+$font-dark: #000;
 $font-middle-dark: #504e4a;
 $font-middle-light: #727174;
-$font-light: #ffffff;
-
+$font-light: #fff;
 $font-sm: 0.825rem;
 $font-md: 1rem;
 $font-lg: 1.25rem;
@@ -19,5 +17,4 @@ $font-title-sm-1: 1.5rem;
 $font-title-sm: 1.875rem;
 $font-title-md: 2.5rem;
 $font-title-lg: 3.125rem;
-
 $box-shadow: 0px 20px 80px #c1c7d4b3;

@@ -3,7 +3,7 @@ export function initCatalogTabDropdown() {
 
   if (!catalogLi) return;
 
-  const catalogLink = catalogLi.querySelector("a") as HTMLElement;
+  // const catalogLink = catalogLi.querySelector("a") as HTMLElement;
 
   // create dropdown
   const dropdown = document.createElement("div");
@@ -20,16 +20,16 @@ export function initCatalogTabDropdown() {
 
   catalogLi.appendChild(dropdown);
 
-  let isOpen = false;
+  // let isOpen = false;
 
   const open = () => {
     dropdown.classList.add("active");
-    isOpen = true;
+    // isOpen = true;
   };
 
   const close = () => {
     dropdown.classList.remove("active");
-    isOpen = false;
+    // isOpen = false;
   };
 
   // desktop hover behavior
@@ -37,14 +37,14 @@ export function initCatalogTabDropdown() {
   catalogLi.addEventListener("mouseleave", close);
 
   // mobile fallback (click toggles)
-  catalogLink.addEventListener("click", (e) => {
-    const isMobile = window.matchMedia("(max-width: 768px)").matches;
-    if (!isMobile) return;
+  // catalogLink.addEventListener("click", (e) => {
+  //   const isMobile = window.matchMedia("(max-width: 768px)").matches;
+  //   if (!isMobile) return;
 
-    e.preventDefault();
+  //   e.preventDefault();
 
-    isOpen ? close() : open();
-  });
+  //   isOpen ? close() : open();
+  // });
 
   // close on outside click
   document.addEventListener("click", (e) => {

@@ -4,6 +4,7 @@
 
 .stars-rating {
 	@include flex($gap: 0.25rem);
+
 	height: 100%;
 
 	img {

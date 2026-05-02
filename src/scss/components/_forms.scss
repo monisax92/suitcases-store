@@ -15,7 +15,7 @@ form {
 			border: 2px solid $main_color;
 			font-size: $font-md;
 			color: $font-middle-dark;
-			font-family: 'Montserrat', sans-serif;
+			font-family: Montserrat, sans-serif;
 		}
 
 		textarea {
@@ -23,7 +23,7 @@ form {
 		}
 
 		.error {
-			background-color: rgb(241, 179, 179);
+			background-color: rgb(241 179 179);
 		}
 	}
 
@@ -104,6 +104,7 @@ form {
 
 	.login-form__row {
 		@include flex(space-between);
+
 		font-size: $font-sm;
 
 		a {
@@ -161,10 +162,12 @@ form {
 
 	.add-controls {
 		@include flex($align: stretch, $justify: stretch, $gap: 2rem);
+
 		width: 100%;
 
 		.quantity-control {
 			@include flex;
+
 			border: 2px solid $main-color;
 
 			.decrease,

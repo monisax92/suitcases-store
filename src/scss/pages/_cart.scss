@@ -1,7 +1,8 @@
 .hero-cart {
 	.hero-bg {
-		background-image: url(../src/assets/cart-hero-img.png);
+		background-image: url("../src/assets/cart-hero-img.png");
 		min-height: 230px;
+
 		@include flex;
 
 		h1 {
@@ -13,6 +14,7 @@
 section.cart {
 	.cart-controls {
 		margin-top: 4rem;
+
 		@include flex($justify: space-between, $align: flex-start, $gap: 3rem);
 
 		.btns-group {

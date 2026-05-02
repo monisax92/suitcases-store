@@ -1,7 +1,8 @@
 .hero-contact {
 	.hero-bg {
-		background-image: url(../src/assets/contact-hero-img.jpg);
+		background-image: url("../src/assets/contact-hero-img.jpg");
 		height: 34.625rem;
+
 		@include flex;
 
 		div {
@@ -12,6 +13,7 @@
 				font-weight: 700;
 				font-size: $font-title-lg;
 			}
+
 			p {
 				font-size: $font-lg;
 			}

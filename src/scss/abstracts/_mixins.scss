@@ -5,3 +5,23 @@
 	align-items: $align;
 	gap: $gap;
 }
+
+@mixin mq($breakpoint) {
+	@if $breakpoint == mobile {
+		@media (width <= 768px) {
+			@content;
+		}
+	}
+
+	@if $breakpoint == tablet {
+		@media (width <= 1024px) {
+			@content;
+		}
+	}
+
+	@if $breakpoint == desktop {
+		@media (width <= 1440px) {
+			@content;
+		}
+	}
+}

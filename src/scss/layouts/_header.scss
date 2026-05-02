@@ -7,6 +7,7 @@ header {
 
 .header-top {
 	padding: 1.5rem 0 1.25rem;
+
 	@include flex(space-between);
 
 	.social-icons {
@@ -21,6 +22,7 @@ header {
 		color: $main_color;
 		font-weight: 700;
 		width: 20rem;
+
 		@include flex;
 	}
 
@@ -48,18 +50,14 @@ header {
 					position: absolute;
 					top: -0.65rem;
 					right: -0.65rem;
-
 					min-width: 1.2rem;
 					height: 1.2rem;
-
 					display: none;
 					align-items: center;
 					justify-content: center;
-
 					border: 2px solid $main_color;
 					color: $main_color;
 					border-radius: 50%;
-
 					font-size: 0.75rem;
 					font-weight: 700;
 					background: transparent;
@@ -80,6 +78,7 @@ header hr {
 
 nav {
 	@include flex;
+
 	padding: 1rem;
 
 	ul {
@@ -125,6 +124,7 @@ nav {
 
 		ul {
 			@include flex($direction: column, $align: flex-start, $gap: 0.5rem);
+
 			list-style: none;
 			margin: 0;
 			padding: 0;
@@ -149,6 +149,7 @@ nav {
 	border-radius: 20%;
 	height: 2.2rem;
 	width: 2.2rem;
+
 	@include flex;
 
 	img {

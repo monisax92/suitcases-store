@@ -1,5 +1,6 @@
 section.catalog-top {
 	@include flex($justify: space-between);
+
 	margin-top: 3rem;
 
 	.results {
@@ -102,6 +103,7 @@ section.catalog-top {
 
 			.radio-div {
 				@include flex;
+
 				height: 2rem;
 				cursor: pointer;
 
@@ -149,6 +151,7 @@ section.catalog-top {
 
 .catalog-main {
 	@include flex($gap: 1rem, $align: flex-start);
+
 	margin: 3rem 0 5rem;
 
 	.catalog-products {
@@ -156,6 +159,7 @@ section.catalog-top {
 
 		.cards-group {
 			@include flex($align: flex-start, $gap: 1rem);
+
 			row-gap: 4rem;
 			justify-content: flex-start;
 			flex-wrap: wrap;
@@ -163,6 +167,7 @@ section.catalog-top {
 
 		.pagination {
 			@include flex(space-between);
+
 			margin-top: 3rem;
 			width: 100%;
 
@@ -183,6 +188,7 @@ section.catalog-top {
 
 			.pages {
 				@include flex($gap: 0.5rem);
+
 				margin: 0 auto;
 
 				.page-btn {
@@ -209,6 +215,7 @@ section.catalog-top {
 
 		.best-set-card {
 			@include flex($justify: space-between, $align: stretch, $gap: 1rem);
+
 			margin: 1rem 0;
 
 			.img-div {
