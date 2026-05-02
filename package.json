@@ -8,10 +8,10 @@
     "build": "echo \"Dummy build script required for Autocode Compile\"",
     "ts-compile": "npx tsc --watch",
     "sass-compile": "sass --watch src/scss/main.scss:dist/main.css",
-    "serve": "live-server --open=src/index.html",
-    "dev": "concurrently \"npm run ts-compile\" \"npm run sass-compile\" \"npm run serve\"",
+    "serve": "live-server --open=src/index.html --ignore=node_modules,.git --watch=src,dist",
     "lint:ts": "eslint \"src/**/*.ts\"",
-    "lint:css": "stylelint \"src/**/*.scss\""
+    "lint:css": "stylelint \"src/**/*.scss\"",
+    "dev": "concurrently \"npm run ts-compile\" \"npm run sass-compile\" \"npm run serve\""
   },
   "repository": {
     "type": "git",
