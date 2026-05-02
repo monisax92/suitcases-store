@@ -8,9 +8,11 @@
     "build": "echo \"Dummy build script required for Autocode Compile\"",
     "ts-compile": "npx tsc --watch",
     "sass-compile": "sass --watch src/scss/main.scss:dist/main.css",
+    "compile": "tsc && sass src/scss:dist",
     "serve": "live-server --open=src/index.html --ignore=node_modules,.git --watch=src,dist",
     "lint:ts": "eslint \"src/**/*.ts\"",
     "lint:css": "stylelint \"src/**/*.scss\"",
+    "lint": "npm run lint:ts && npm run lint:css",
     "dev": "concurrently \"npm run ts-compile\" \"npm run sass-compile\" \"npm run serve\""
   },
   "repository": {
@@ -22,7 +24,6 @@
   "license": "ISC",
   "type": "commonjs",
   "devDependencies": {
-    "@eslint/js": "^10.0.1",
     "@typescript-eslint/eslint-plugin": "^8.59.1",
     "@typescript-eslint/parser": "^8.59.1",
     "concurrently": "^9.2.1",
@@ -33,7 +34,7 @@
     "stylelint": "^17.9.1",
     "stylelint-config-standard-scss": "^17.0.0",
     "stylelint-scss": "^7.0.0",
-    "typescript": "^6.0.2",
+    "typescript": "^6.0.3",
     "typescript-eslint": "^8.59.1"
   }
 }
