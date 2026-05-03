@@ -11,6 +11,7 @@ body {
 img {
 	max-width: 100%;
 	height: auto;
+	object-fit: cover;
 }
 
 button {
@@ -66,9 +67,14 @@ p {
 	}
 }
 
+// MEDIA QUERIES
 @include mq(tablet) {
 	html {
 		font-size: 87.5%;
+	}
+
+	.container {
+		width: 85vw;
 	}
 }
 

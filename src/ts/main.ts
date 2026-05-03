@@ -2,6 +2,7 @@ import {initLoginModal} from "./components/loginModal.js";
 import {updateCartCounter} from "./components/cartCounter.js";
 import {initCatalogTabDropdown} from "./components/dropdown.js";
 import {initGoToCatalogBtns} from "./utils/goToCatalogBtns.js";
+import {initMobileMenu} from "./utils/initMobileMenu.js";
 import {initHomePage} from "./home.js";
 import {initCartPage} from "./cart.js";
 import {initCatalogPage} from "./catalog.js";
@@ -13,6 +14,7 @@ const appPage = document.body.dataset.page;
 
 initCatalogTabDropdown();
 initLoginModal();
+initMobileMenu();
 initGoToCatalogBtns();
 
 cart.setOnChange(() => {

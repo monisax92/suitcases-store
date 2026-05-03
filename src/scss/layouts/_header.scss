@@ -8,20 +8,20 @@ header {
 .header-top {
 	padding: 1.5rem 0 1.25rem;
 
-	@include flex(space-between);
+	@include flex($justify: space-between, $gap: 0.5rem);
 
 	.social-icons {
-		@include flex(space-between, 1.25rem);
+		@include flex($justify: space-between, $gap: 1.25rem);
 
 		img {
-			cursor: pointer;
+			height: 1.5rem;
+			width: 1.5rem;
 		}
 	}
 
 	.logo {
 		color: $main_color;
 		font-weight: 700;
-		width: 20rem;
 
 		@include flex;
 	}
@@ -34,13 +34,10 @@ header {
 			border: none;
 		}
 
-		img {
-			cursor: pointer;
-		}
-
 		.cart-wrapper {
 			position: relative;
 			display: inline-block;
+			@include flex;
 
 			.cart-link {
 				position: relative;
@@ -66,6 +63,15 @@ header {
 						display: flex;
 					}
 				}
+			}
+		}
+
+		button,
+		.cart-wrapper {
+			height: 3rem;
+
+			img {
+				height: 2rem;
 			}
 		}
 	}
@@ -154,11 +160,114 @@ nav {
 
 	img {
 		height: 2rem;
-		width: 2rem;
+		min-width: 2rem;
 	}
 }
 
 .logo-text {
-	font-size: 2rem;
+	font-size: $font-title-sm;
 	margin-left: 0.75rem;
+}
+
+.hamburger {
+	display: none;
+	width: 2.5rem;
+	height: 2.5rem;
+	position: relative;
+	border: none;
+	background: transparent;
+
+	span,
+	&::before,
+	&::after {
+		content: '';
+		position: absolute;
+		left: 50%;
+		transform: translateX(-50%);
+		width: 2rem;
+		height: 0.25rem;
+		background-color: $font-dark;
+		transition: all 0.3s ease;
+	}
+
+	span {
+		top: 50%;
+		transform: translate(-50%, -50%);
+	}
+
+	&::before {
+		top: 0.5rem;
+	}
+
+	&::after {
+		bottom: 0.5rem;
+	}
+
+	&.is-active {
+		span {
+			opacity: 0;
+		}
+
+		&::before {
+			top: 50%;
+			transform: translate(-50%, -50%) rotate(45deg);
+		}
+
+		&::after {
+			bottom: auto;
+			top: 50%;
+			transform: translate(-50%, -50%) rotate(-45deg);
+		}
+	}
+}
+
+// MEDIA QUERIES
+@include mq(mobile) {
+	.header-top {
+		.social-icons {
+			gap: 0.75rem;
+		}
+
+		.logo {
+			.logo-bg {
+				height: 2rem;
+				width: 2rem;
+
+				img {
+					height: 1.8rem;
+					min-width: 1.8rem;
+				}
+			}
+
+			.logo-text {
+				font-size: $font-lg;
+			}
+		}
+	}
+
+	.hamburger {
+		display: block;
+	}
+
+	nav {
+		position: absolute;
+		top: 100%;
+		left: 0;
+		width: 100%;
+		background: $bg_main_color;
+
+		display: none;
+		flex-direction: column;
+		padding: 1rem 0;
+
+		ul {
+			flex-direction: column;
+			align-items: center;
+			gap: 1rem;
+		}
+
+		&.is-open {
+			display: flex;
+		}
+	}
 }
