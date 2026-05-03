@@ -15,11 +15,6 @@ section.catalog-top {
 			height: 2rem;
 			background-color: transparent;
 			border: none;
-			cursor: pointer;
-
-			svg {
-				fill: $font-middle-light;
-			}
 		}
 
 		.sort-select {
@@ -102,9 +97,7 @@ section.catalog-top {
 			}
 
 			.radio-div {
-				@include flex;
-
-				height: 2rem;
+				@include flex($direction: column, $gap: 1rem);
 				cursor: pointer;
 
 				input {
@@ -112,22 +105,22 @@ section.catalog-top {
 				}
 
 				.fake-radio {
-					width: 16px;
-					height: 16px;
+					width: 1rem;
+					height: 1rem;
 					border: 2px solid #999;
 					border-radius: 50%;
 					position: relative;
 					transition: border 0.2s ease;
 				}
 
-				&.active .fake-radio {
+				input:checked ~ .fake-radio {
 					border-color: $main-color;
 
 					&::after {
 						content: '';
 						position: absolute;
-						width: 8px;
-						height: 8px;
+						width: 0.5rem;
+						height: 0.5rem;
 						background: $main-color;
 						border-radius: 50%;
 						top: 50%;

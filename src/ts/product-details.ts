@@ -36,7 +36,7 @@ async function getProductData(id: string | null): Promise<Product | null> {
   const products = await loadProducts(); 
   const product = products.find(p => p.id === id); 
 
-  return product || null;
+  return product ?? null;
 }
 
 function renderNotFound(container: Element) {
@@ -120,7 +120,7 @@ function initAddToCart(product: Product) {
     e.preventDefault();
 
     const quantity = Number(
-      document.querySelector(".quantity")?.textContent || 1
+      document.querySelector(".quantity")?.textContent ?? 1
     );
 
     const size = (document.querySelector("#size") as HTMLSelectElement)?.value;

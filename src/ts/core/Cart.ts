@@ -3,7 +3,7 @@ import type { Product } from "../types/product.js";
 
 class Cart { 
   private items: CartItem[] = [];
-  private listeners: (() => void)[] = [];
+  private readonly listeners: (() => void)[] = [];
 
   constructor() { 
     this.load(); 
