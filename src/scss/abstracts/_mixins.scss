@@ -6,6 +6,13 @@
 	gap: $gap;
 }
 
+@mixin grid($columns: 1, $gap: 0, $rows: auto) {
+	display: grid;
+	grid-template-columns: repeat($columns, 1fr);
+	grid-template-rows: repeat($rows, 1fr);
+	gap: $gap;
+}
+
 @mixin mq($breakpoint) {
 	@if $breakpoint == mobile {
 		@media (width <= 768px) {

@@ -264,6 +264,12 @@ nav {
 			flex-direction: column;
 			align-items: center;
 			gap: 1rem;
+			width: 100%;
+
+			li {
+				width: 100%;
+				text-align: center;
+			}
 		}
 
 		&.is-open {

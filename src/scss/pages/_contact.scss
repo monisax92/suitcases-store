@@ -1,6 +1,6 @@
 .hero-contact {
 	.hero-bg {
-		background-image: url("../src/assets/contact-hero-img.jpg");
+		background-image: url('../src/assets/contact-hero-img.jpg');
 		height: 34.625rem;
 
 		@include flex;
@@ -23,7 +23,7 @@
 
 section.feedback {
 	div.container {
-		@include flex($justify: space-between, $align: stretch, $gap: 2rem);
+		@include flex($justify: center, $align: stretch, $gap: 2rem);
 
 		.img-div {
 			flex: 1;
@@ -52,6 +52,19 @@ section.feedback {
 			p {
 				margin-bottom: 4rem;
 			}
+		}
+	}
+}
+
+// MEDIA QUERIES
+@include mq(mobile) {
+	section.feedback {
+		.img-div {
+			display: none;
+		}
+
+		.feedback-div {
+			max-width: 40rem;
 		}
 	}
 }

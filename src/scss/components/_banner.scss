@@ -3,10 +3,10 @@
 
 	background-image: url('../src/assets/banner-bg.png');
 	padding: 4rem 2rem 6rem 5rem;
-	min-height: 300px;
 
 	&-discount {
 		@include flex($direction: column, $justify: space-between);
+		max-width: 50%;
 
 		h2 {
 			font-size: $font-huge;
@@ -33,6 +33,19 @@
 			text-align: left;
 			font-size: $font-lg;
 			margin-bottom: 1rem;
+		}
+	}
+}
+
+// MEDIA QUERIES
+@include mq(tablet) {
+	.banner {
+		flex-direction: column;
+		gap: 2rem;
+		padding: 3rem 3rem 4rem 3rem;
+
+		&-discount h2 {
+			font-size: 10rem;
 		}
 	}
 }

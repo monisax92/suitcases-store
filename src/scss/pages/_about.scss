@@ -1,6 +1,6 @@
 .hero-about {
 	.hero-bg {
-		background-image: url("../src/assets/about-hero-img.jpg");
+		background-image: url('../src/assets/about-hero-img.jpg');
 		height: 34.625rem;
 
 		@include flex;
@@ -16,6 +16,30 @@
 
 			p {
 				font-size: $font-lg;
+			}
+		}
+	}
+}
+
+section.new-arrivals {
+	div.container {
+		@include flex($justify: space-between, $align: flex-start, $gap: 3rem);
+
+		.content {
+			flex: 1;
+
+			h2,
+			p {
+				text-align: start;
+				margin-bottom: 2rem;
+			}
+		}
+
+		.img-div {
+			flex: 1;
+
+			img {
+				max-width: 100%;
 			}
 		}
 	}
@@ -56,25 +80,25 @@ section.our-team {
 	}
 }
 
-section.new-arrivals {
-	div.container {
-		@include flex($justify: space-between, $align: flex-start, $gap: 3rem);
-
-		.content {
-			flex: 1;
-
-			h2,
-			p {
-				text-align: start;
-				margin-bottom: 2rem;
-			}
+// MEDIA QUERIES
+@include mq(mobile) {
+	section.new-arrivals {
+		div.container {
+			text-align: center;
 		}
 
 		.img-div {
-			flex: 1;
+			display: none;
+		}
+	}
 
-			img {
-				max-width: 100%;
+	section.our-team {
+		.cards {
+			flex-direction: column;
+			align-items: center;
+
+			.card {
+				max-width: 70%;
 			}
 		}
 	}
