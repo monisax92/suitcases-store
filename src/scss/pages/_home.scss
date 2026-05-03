@@ -16,7 +16,7 @@ section {
 .hero-homepage {
 	.hero-bg {
 		background-color: $bg_secondary_color;
-		min-height: 860px;
+		min-height: 53rem;
 		position: relative;
 		overflow: hidden;
 
@@ -63,7 +63,7 @@ section {
 	}
 
 	.hero-card {
-		@include flex(space-between, $gap: 2rem, $align: stretch);
+		@include flex($justify: space-between, $gap: 2rem, $align: stretch);
 
 		box-shadow: $box-shadow;
 		margin-top: -6rem;
@@ -103,7 +103,7 @@ section {
 			@include flex($align: stretch, $justify: stretch);
 
 			&-bg {
-				background-image: url("../src/assets/hero-card-img.png");
+				background-image: url('../src/assets/hero-card-img.png');
 
 				@include flex($direction: column, $gap: 2rem, $align: flex-start);
 
@@ -135,14 +135,19 @@ section {
 		padding: 0.5rem 1rem;
 	}
 
-	.cards-group {
-		@include flex(space-between, 2rem);
+	.slider-viewport {
+		overflow: hidden;
+		width: 100%;
+	}
 
-		flex-wrap: wrap;
+	.cards-group {
+		display: flex;
+		gap: 2rem;
+		transition: transform 0.4s ease;
 
 		.card-bg {
 			max-width: 20rem;
-			flex: 1 1 calc(25% - 2rem);
+			flex: 0 0 calc(25% - 1.5rem);
 			transition:
 				transform 0.5s ease,
 				box-shadow 0.5s ease;
@@ -191,12 +196,13 @@ section {
 
 .testimonials {
 	.cards-group {
-		@include flex(space-between, 1.5rem);
+		@include flex($justify: space-between, $align: stretch, $gap: 1.5rem);
 	}
 
 	.testimonial-card {
 		@include flex($direction: column, $gap: 1.5rem);
 
+		max-width: 60%;
 		box-shadow: $box-shadow;
 		padding: 3rem 2rem;
 		text-align: center;
@@ -211,8 +217,72 @@ section {
 .selected-products,
 .new-products {
 	.cards-group {
-		@include flex(space-between, 3rem);
+		display: grid;
+		grid-template-columns: repeat(auto-fit, minmax(10rem, 1fr));
+		gap: 3rem;
+	}
+}
 
-		flex-wrap: wrap;
+// MEDIA QUERIES
+@include mq(tablet) {
+	.hero-homepage {
+		.hero-bg {
+			min-height: auto;
+			padding: 5rem 0;
+		}
+
+		.hero-main {
+			h1 {
+				font-size: $font-title-md;
+			}
+
+			&-text {
+				width: 70%;
+			}
+
+			&-img-container {
+				width: 30rem;
+				max-width: 40%;
+			}
+		}
+
+		.hero-card {
+			margin-top: 3rem;
+		}
+	}
+
+	.travel-suitcases .cards-group .card-bg {
+		flex: 0 0 calc(50% - 1rem);
+	}
+}
+
+@include mq(mobile) {
+	.hero-homepage {
+		.hero-main {
+			h1 {
+				font-size: $font-title-sm;
+			}
+
+			&-text {
+				width: 100%;
+			}
+
+			&-img-container {
+				display: none;
+			}
+		}
+
+		.hero-card {
+			flex-direction: column;
+		}
+	}
+
+	.travel-suitcases .cards-group .card-bg {
+		flex: 0 0 100%;
+	}
+
+	.testimonials .cards-group {
+		flex-direction: column;
+		align-items: center;
 	}
 }

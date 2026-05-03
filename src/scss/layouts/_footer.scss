@@ -73,6 +73,7 @@ footer {
 
 	.contact-info {
 		@include grid(2);
+
 		gap: 1.5rem 1rem;
 		justify-items: start;
 
@@ -113,6 +114,7 @@ footer {
 	.footer-main {
 		@include grid(3, 2rem);
 	}
+
 	.shipping-tile {
 		grid-column: 1/-1;
 		grid-row: 2/3;
@@ -125,6 +127,7 @@ footer {
 		.contact-info {
 			width: 100%;
 			@include grid(4);
+
 			display: grid;
 			grid-template-columns: repeat(auto-fit, minmax(50px, 1fr));
 			align-items: start;

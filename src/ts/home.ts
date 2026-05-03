@@ -11,33 +11,46 @@ function initTravelSlider() {
   const container = document.querySelector(".travel-suitcases");
   if (!container) return;
 
-  const cardsWrapper = container.querySelector(".cards-group") as HTMLElement;
+  const track = container.querySelector(".cards-group") as HTMLElement;
   const prevBtn = container.querySelector(".prev") as HTMLButtonElement;
   const nextBtn = container.querySelector(".next") as HTMLButtonElement;
 
-  if (!cardsWrapper || !prevBtn || !nextBtn) return;
+  if (!track || !prevBtn || !nextBtn) return;
 
-  // get initial cards
-  const cards = Array.from(cardsWrapper.children) as HTMLElement[];
+  let currentIndex = 0;
 
-  function render() {
-    cardsWrapper.innerHTML = "";
-    cards.forEach(card => cardsWrapper.appendChild(card));
+  function getVisibleCards() {
+    if (window.innerWidth <= 768) return 1;
+    if (window.innerWidth <= 1024) return 2;
+    return 4;
   }
 
-  // next - move first to end
+  function updateSlider() {
+    const cardWidth = track.children[0].clientWidth + 32;
+    const offset = currentIndex * cardWidth;
+    track.style.transform = `translateX(-${offset}px)`;
+  }
+
   nextBtn.addEventListener("click", () => {
-    const first = cards.shift();
-    if (first) cards.push(first);
-    render();
+    const total = track.children.length;
+    const visible = getVisibleCards();
+
+    if (currentIndex < total - visible) {
+      currentIndex++;
+    }
+
+    updateSlider();
   });
 
-  // prev - move last to start
   prevBtn.addEventListener("click", () => {
-    const last = cards.pop();
-    if (last) cards.unshift(last);
-    render();
+    if (currentIndex > 0) {
+      currentIndex--;
+    }
+
+    updateSlider();
   });
+
+  window.addEventListener("resize", updateSlider);
 }
 
 async function initSelectedProducts() {

@@ -11,6 +11,7 @@ article.product-details {
 
 		.product-photos {
 			@include flex($direction: column, $gap: 1rem);
+
 			max-width: 31rem;
 
 			&-main {
@@ -210,6 +211,7 @@ section.may_like {
 
 	.cards-group {
 		@include grid(4, 3rem);
+
 		align-items: start;
 	}
 }

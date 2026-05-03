@@ -130,7 +130,7 @@ function updateResults(total: number, start: number, end: number) {
 // TOP BEST SETS SECTION
 async function initTopBestSets() {
   const container = document.querySelector(
-    ".top-best-sets"
+    ".best-set-cards"
   ) as HTMLElement;
 
   if (!container) return;
@@ -158,7 +158,7 @@ function createBestSetCard(product: Product): HTMLElement {
     <div class="img-div">
       <img src="${product.imageUrl}" alt="">
     </div>
-    <div>
+    <div class="set-info">
       <p>${product.name}</p>
       <div class="stars-container"></div>
       <p>$${product.price}</p>
