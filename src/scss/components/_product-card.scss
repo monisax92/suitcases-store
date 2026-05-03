@@ -5,7 +5,7 @@
 
 	.img-container {
 		position: relative;
-		max-width: 300px;
+		max-width: 18rem;
 
 		img {
 			max-width: 100%;
@@ -41,5 +41,12 @@
 }
 
 .catalog-products .cards-group .product-card {
-	flex: 0 0 calc(33% - 1rem);
+	// flex: 0 0 calc(33% - 1rem);
+}
+
+// MEDIA QUERIES
+@include mq(tablet) {
+	.product-card .product-info-description {
+		font-size: $font-md;
+	}
 }

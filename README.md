@@ -24,3 +24,5 @@ This command runs TypeScript compilation and SASS compilation in parallel using 
 * Search functionality performs a case-insensitive partial match on product `name` within local JSON data. In case of multiple matches, the first matching product is used for redirection to the Product Details page.
 
 * A reusable Toast component was implemented for user feedback (e.g. "Product not found", "Thank you for your purchase.").
+
+* To maintain usability on mobile devices, the cart table is wrapped in a scrollable container. This allows horizontal scrolling only within the table, ensuring the overall page layout remains responsive without global overflow.
