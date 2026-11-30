@@ -6,6 +6,7 @@
   "scripts": {
     "test": "echo \"Error: no test specified\" && exit 1",
     "build": "echo \"Dummy build script required for Autocode Compile\"",
+    "build:site": "tsc && sass src/scss/main.scss:dist/main.css && node scripts/copy-site.mjs",
     "ts-compile": "npx tsc --watch",
     "sass-compile": "sass --watch src/scss/main.scss:dist/main.css",
     "compile": "tsc && sass src/scss:dist",
