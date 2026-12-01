@@ -3,6 +3,8 @@ Multi-page suitcase e-shop built using HTML, SASS, and TypeScript.
 
 **[Live demo](https://best-shop-three.vercel.app)**
 
+[<img width="1574" height="874" alt="best-shop" src="https://github.com/user-attachments/assets/7cac9506-6bb2-4966-b8e2-42b0f1bb06d6" />](https://best-shop-three.vercel.app)
+
 ## Setup
 
 1. Install dependencies:
